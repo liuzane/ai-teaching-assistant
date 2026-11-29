@@ -154,7 +154,7 @@ public class DifyChatServiceImpl implements DifyChatService {
       return inputs;
     }
     if (config.getGrade() != null) {
-      inputs.put("grade", config.getGrade());
+      inputs.put("student_grade", config.getGrade());
     }
     inputs.put("chinese_textbook_version", config.getChineseTextbookVersion());
     inputs.put("english_textbook_version", config.getEnglishTextbookVersion());
