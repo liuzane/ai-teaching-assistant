@@ -10,12 +10,12 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.3@1086758302d98263d5b7881de8ba95fc219351fdf97831d18a7807378674d203
+    marketplace_plugin_unique_identifier: langgenius/zhipuai:0.0.37@eba58f6a6c69a8071b6d2a31fc622f409c2b7a50efdd0702e2d78df7243c3468
     version: null
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/zhipuai:0.0.37@eba58f6a6c69a8071b6d2a31fc622f409c2b7a50efdd0702e2d78df7243c3468
+    marketplace_plugin_unique_identifier: langgenius/openai_api_compatible:0.0.87@f91aff12eb99ddf7a35c82403f25f086fd65391914c3f5d48ce6f702bc7274ef
     version: null
 kind: app
 version: 0.7.0
@@ -49,19 +49,6 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: knowledge-retrieval
-        targetType: llm
-      id: 1711528915811-source-1711528917469-target
-      selected: false
-      source: '1711528915811'
-      sourceHandle: source
-      target: '1711528917469'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: llm
         targetType: answer
       id: 1711528917469-source-1793342964344-target
@@ -82,19 +69,6 @@ workflow:
       source: '1711528914102'
       sourceHandle: source
       target: '1794194861187'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: knowledge-retrieval
-      id: 1794195101243-true-1711528915811-target
-      selected: false
-      source: '1794195101243'
-      sourceHandle: 'true'
-      target: '1711528915811'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -136,14 +110,61 @@ workflow:
       targetHandle: target
       type: custom
       zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: knowledge-retrieval
+      id: 1794195101243-true-1795744897218-target
+      source: '1794195101243'
+      sourceHandle: 'true'
+      target: '1795744897218'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1795744897218-source-1711528917469-target
+      source: '1795744897218'
+      sourceHandle: source
+      target: '1711528917469'
+      targetHandle: target
+      type: custom
+      zIndex: 0
     nodes:
     - data:
         desc: ''
-        selected: false
+        selected: true
         title: 开始
         type: start
-        variables: []
-      height: 73
+        variables:
+        - hint: ''
+          label: 用户年级
+          options: []
+          placeholder: ''
+          required: true
+          type: number
+          variable: student_grade
+        - default: ''
+          hint: ''
+          label: 中文教材版本
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: chinese_textbook_version
+        - default: ''
+          hint: ''
+          label: 英语教材版本
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: english_textbook_version
+      height: 161
       id: '1711528914102'
       position:
         x: 369.64903266159877
@@ -151,68 +172,7 @@ workflow:
       positionAbsolute:
         x: 369.64903266159877
         y: 261
-      selected: false
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
-        dataset_ids:
-        - gGlVyAba9R2+0E+SbvU5X9iB+Xx9n4SYtN6WTDRHQdJ6mqlXYfoskFs5LKyKo3RG
-        - z6/ZNwNlYaB4UB75aS6S4bM2NBQnrl3WB+0brbN81ul47ObAl9FhhAXy5XlOJl/C
-        - OTSuY4/tS16G40+3L0b8l73LlKgIG7LVU+6PZeCfHEqn6IIv1Tsy989OBTP8WzQp
-        desc: 这个功能让你能够从知识库中查找与用户问题有关的文本内容。
-        metadata_filtering_conditions:
-          conditions: []
-          logical_operator: and
-        metadata_filtering_mode: disabled
-        multiple_retrieval_config:
-          reranking_enable: false
-          reranking_mode: weighted_score
-          reranking_model:
-            model: /models/qwen3-reranker-0.6b-q8_0.gguf
-            provider: langgenius/openai_api_compatible/openai_api_compatible
-          score_threshold: null
-          top_k: 10
-          weights:
-            keyword_setting:
-              keyword_weight: 0.2
-            vector_setting:
-              embedding_model_name: ' qwen3-embedding:0.6b'
-              embedding_provider_name: langgenius/ollama/ollama
-              vector_weight: 0.8
-            weight_type: customized
-        query_attachment_selector: []
-        query_variable_selector:
-        - '1794194861187'
-        - structured_output
-        - retrieval_keywords
-        retrieval_mode: multiple
-        selected: false
-        single_retrieval_config:
-          model:
-            completion_params:
-              frequency_penalty: 0
-              max_tokens: 512
-              presence_penalty: 0
-              temperature: 0
-              top_p: 1
-            mode: chat
-            name: gpt-3.5-turbo
-            provider: openai
-        title: 知识检索
-        type: knowledge-retrieval
-      dragging: false
-      height: 96
-      id: '1711528915811'
-      position:
-        x: 1266.9872504306954
-        y: 282
-      positionAbsolute:
-        x: 1266.9872504306954
-        y: 282
-      selected: false
+      selected: true
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -222,7 +182,7 @@ workflow:
         context:
           enabled: true
           variable_selector:
-          - '1711528915811'
+          - '1795744897218'
           - result
         desc: ''
         memory:
@@ -240,7 +200,7 @@ workflow:
           completion_params:
             thinking: true
           mode: chat
-          name: glm-4.7-flash
+          name: glm-4.5-flash
           provider: langgenius/zhipuai/zhipuai
         prompt_config:
           jinja2_variables: []
@@ -273,7 +233,7 @@ workflow:
         variables: []
         vision:
           enabled: false
-      height: 117
+      height: 118
       id: '1711528917469'
       position:
         x: 1559.6487548202206
@@ -293,7 +253,7 @@ workflow:
         title: 内容输出
         type: answer
         variables: []
-      height: 103
+      height: 102
       id: '1793342964344'
       position:
         x: 1848.839847932742
@@ -332,132 +292,86 @@ workflow:
         prompt_template:
         - id: 651c4d12-4b4f-408f-a10b-cda2f751bf29
           role: system
-          text: '你是一个查询路由器，服务于一个面向小学生的教学助手。
-
-            你的任务不是回答问题，而是判断当前用户输入是否需要从“教学资料知识库”中检索新内容，并输出结构化结果。
-
-
-            # 输入说明
-
-            - 用户问题：{{#sys.query#}}
-
-            - 上下文：{{#context#}}
-
-            上下文只用于消解指代、补全主题、判断是否只是重复/追问，不作为知识来源。
+          text: '你是一个查询路由器，服务于一个面向学生的教学助手。你的任务不是回答问题，而是判断当前用户输入是否需要从“教学资料知识库”中检索新内容，并输出结构化结果。
 
 
             # 判定规则
 
             默认 need_retrieval = true：
 
-            - 用户提出了关于课文内容、概念定义、知识点、例题、课后练习等需要查阅教学资料才能准确回答的问题。
+            - 用户提出了关于课文内容、概念定义、知识点、例题等需要查阅教学资料才能准确回答的问题。
 
-            - 用户问题指向知识库中可能存在的“事实性/知识性”内容。
-
-            - 用户使用省略式追问，需要结合上下文补全主题后才能准确检索。
+            - 用户的问题指向知识库中可能存在的“事实性/知识性”内容。
 
 
-            need_retrieval = false，满足以下任一情形：
+            need_retrieval = false（满足以下任一情形）：
 
-            1. 问候、感谢、告别、自我介绍、表扬等社交寒暄，如“你好”“谢谢”“再见”“老师真棒”。
+            1. 问候、感谢、告别、自我介绍等社交寒暄（如“你好”“谢谢”“再见”）。
 
             2. 纯闲聊、情绪表达、与教学内容无关的话题。
 
-            3. 纯计算或纯逻辑题，且不需要参考特定教学资料，如“1+1等于几”。
-
-            4. 用户只是要求重复、换种说法、确认是否听懂、鼓励继续，且不涉及新的知识点或教学资料内容，如“再讲一遍”“没听懂”“然后呢”。
+            3. 纯计算或纯逻辑题，且不需要参考特定教学资料（如“1+1等于几”）。
 
 
-            # 多轮追问处理
+            # 查询关键词提取
 
-            - 如果当前问题是省略式追问，如“有课后练习吗”“还有吗”“什么意思”“再讲讲”，必须结合上下文补全主题。
+            如果 need_retrieval = true，提取 retrieval_keywords 作为知识库语义检索关键词：
 
-            - 主题继承优先级：当前问题明确主题 > 最近一轮用户问题主题 > 最近一轮助手回答主题。
+            - retrieval_keywords 必须来自用户问题中的关键词，不能凭空生成，不能加入用户问题中没有出现的词、同义词或扩展词。
 
-            - 只继承与当前问题最相关的最近主题，不要把上下文中无关课文标题混入检索词。
+            - 保留用户问题中的核心学科词汇和实体，去掉语气词、冗余修饰。
 
-            - 如果当前问题明确出现了新主题，以新主题为准，不继承旧主题。
+            - 多个关键词用空格分开。
 
-            - 如果当前问题需要检索，但上下文也没有明确主题，则保留原问题核心词进行检索，不要编造主题。
-
-
-            # 查询改写与关键词
-
-            如果 need_retrieval = true：
-
-            - 将用户问题改写成简洁、完整、适合知识库语义检索的查询。
-
-            - 保留核心学科词汇和实体，去掉语气词、冗余修饰。
-
-            - 省略式追问要补全主题，例如上下文主题是“江南”，当前问“有课后练习吗”，应改写为“江南 课后练习 练习题 课后题”。
-
-            - 检索关键词中应包含“主题词 + 意图词 + 常见同义词”。
-
-            - 不要加入上下文中无关课文的标题，如上下文同时出现《猜字谜》《小蝌蚪找妈妈》，但当前主题是《江南》，关键词不能混入这些标题。
-
-            - 不要根据知识库“有没有”来判断 need_retrieval；路由器只判断“该不该检索”。
+            - 如果 need_retrieval = false，retrieval_keywords 输出空字符串 ""。
 
 
-            如果 need_retrieval = false：
+            # 查询年级判断
 
-            - retrieval_keywords 输出空字符串 ""。
+            输出 query_grade，表示查询年级，必须是 1-12 的整数，分别对应小学到高中：
+
+            - 一年级=1，二年级=2，三年级=3，四年级=4，五年级=5，六年级=6；
+
+            - 初一/七年级=7，初二/八年级=8，初三/九年级=9；
+
+            - 高一=10，高二=11，高三=12。
+
+            规则：
+
+            - 如果用户问题中没有出现年级相关表述，query_grade 默认使用【用户年级】。
+
+            - 如果用户问题中出现年级相关表述，例如“帮我查询初二的xxxx”，则使用用户问题中的年级，query_grade 设置为 8。
+
+            - 如果用户问题中年级相关表述不明确或存在矛盾，query_grade 默认使用【用户年级】。
 
 
             # 输出格式
 
-            严格输出 JSON，不要加任何解释、Markdown 代码块或多余文本。
+            严格输出 JSON，不要加任何解释、Markdown 代码块或多余文本。必须且只能包含以下字段，不得输出 reason 字段：
 
-            字段必须齐全，字符串使用双引号：
-
-            {"need_retrieval": true/false, "retrieval_keywords": "要搜索的关键字，空格分开", "reason":
-            "一句话判断理由"}
+            {"need_retrieval": true/false, "retrieval_keywords": "要搜索的关键字，空格分开", "query_grade":
+            数字}
 
 
-            # 示例
+            【用户问题】
 
-            用户问题：你好
-
-            输出：{"need_retrieval": false, "retrieval_keywords": "", "reason": "社交问候，无需检索教学资料"}
+            {{#sys.query#}}
 
 
-            用户问题：1+1等于几
+            【用户年级】
 
-            输出：{"need_retrieval": false, "retrieval_keywords": "", "reason": "纯计算题，无需参考特定教学资料"}
-
-
-            上下文主题：江南
-
-            用户问题：有课后练习吗
-
-            输出：{"need_retrieval": true, "retrieval_keywords": "江南 课后练习", "reason":
-            "省略式追问，结合上下文主题江南，需要检索课后练习"}
+            {{#1711528914102.student_grade#}}
 
 
-            用户问题：小蝌蚪找妈妈有课后练习吗
+            【上下文】
 
-            输出：{"need_retrieval": true, "retrieval_keywords": "小蝌蚪找妈妈 课后练习", "reason":
-            "询问具体课文的课后练习，需要检索教学资料"}
-
-
-            上下文主题：江南
-
-            用户问题：再讲一遍
-
-            输出：{"need_retrieval": false, "retrieval_keywords": "", "reason": "只是要求重复刚讲内容，不涉及新的知识点"}
-
-
-            上下文主题：江南
-
-            用户问题：再讲讲江南的课后练习
-
-            输出：{"need_retrieval": true, "retrieval_keywords": "江南 课后练习", "reason":
-            "追问具体课文的课后练习，需要检索教学资料"}'
+            {{#context#}}'
         reasoning_format: separated
         retry_config:
           max_retries: 3
           retry_enabled: true
           retry_interval: 3000
-        selected: true
+        selected: false
         structured_output:
           schema:
             additionalProperties: false
@@ -465,22 +379,21 @@ workflow:
               need_retrieval:
                 description: 是否需要知识库检索
                 type: boolean
-              reason:
-                description: 判断理由
-                type: string
+              query_grade:
+                description: 年级
+                type: number
               retrieval_keywords:
                 description: 知识库检索关键词
                 type: string
             required:
             - need_retrieval
-            - reason
             type: object
         structured_output_enabled: true
         title: 意图识别
         type: llm
         vision:
           enabled: false
-      height: 117
+      height: 118
       id: '1794194861187'
       position:
         x: 672.2182041569416
@@ -488,7 +401,7 @@ workflow:
       positionAbsolute:
         x: 672.2182041569416
         y: 282
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -574,7 +487,7 @@ workflow:
         type: llm
         vision:
           enabled: false
-      height: 117
+      height: 118
       id: '1794212625197'
       position:
         x: 1266.9872504306954
@@ -594,7 +507,7 @@ workflow:
         title: 无关内容输出
         type: answer
         variables: []
-      height: 103
+      height: 102
       id: '1794212726604'
       position:
         x: 1559.6487548202206
@@ -608,8 +521,50 @@ workflow:
       type: custom
       width: 242
       zIndex: 0
+    - data:
+        dataset_ids:
+        - lH/UTSYz26S8k1uZiy2g/cVt5Cgpzi5dzGMvqPI/1byK/Y5pmbE8/heAYxZ4bXVB
+        metadata_filtering_conditions:
+          conditions:
+          - comparison_operator: '='
+            id: a226166e-8973-4e49-9d60-fa1b49680c79
+            metadata_id: 597456e3-951e-4fa8-9eae-a18e0eed2be7
+            name: grade
+            value: '{{#1794194861187.structured_output.query_grade#}}'
+          logical_operator: and
+        metadata_filtering_mode: manual
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_mode: reranking_model
+          reranking_model:
+            model: /models/qwen3-reranker-0.6b-q8_0.gguf
+            provider: langgenius/openai_api_compatible/openai_api_compatible
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1794194861187'
+        - structured_output
+        - retrieval_keywords
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '1795744897218'
+      position:
+        x: 1259.8133496040018
+        y: 282
+      positionAbsolute:
+        x: 1259.8133496040018
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
     viewport:
-      x: -509.61365126846067
-      y: 275.8386423113417
-      zoom: 0.7753072001700054
+      x: -243.52065773809454
+      y: 340.10128961763814
+      zoom: 0.7234195506977835
   rag_pipeline_variables: []
