@@ -1,17 +1,16 @@
 package com.liuzane.aiteachingassistant.model.entity;
 
 import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 
 import lombok.Data;
-
-import java.time.LocalDateTime;
+import lombok.EqualsAndHashCode;
 
 @Data
+@EqualsAndHashCode(callSuper = true)
 @TableName("user")
-public class User {
+public class User extends CommonField {
 
   @TableId(type = IdType.AUTO)
   private Integer id;
@@ -21,10 +20,4 @@ public class User {
   private String email;
 
   private String password;
-
-  @TableField("createTime")
-  private LocalDateTime createTime;
-
-  @TableField("updateTime")
-  private LocalDateTime updateTime;
 }
