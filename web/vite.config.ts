@@ -16,6 +16,7 @@ const cdnExternals: (string | RegExp)[] = [
   /^react-markdown(\/.*)?$/,
   /^remark-gfm(\/.*)?$/,
   /^remark-breaks(\/.*)?$/,
+  /^remark-directive(\/.*)?$/,
   /^@reduxjs\/toolkit(\/.*)?$/,
   /^axios(\/.*)?$/,
 ]

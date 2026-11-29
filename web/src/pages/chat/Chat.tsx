@@ -207,16 +207,16 @@ export default function Chat() {
       if (requestId !== historyRequestIdRef.current) return
       if (!success) throw new Error('接口返回失败')
 
-      const history = data.data ?? []
-      const latestMessage = history.at(-1)
+      const conversationMessages = data.data ?? []
+      const latestMessage = conversationMessages.at(-1)
       /** 最新一次工作流的运行状态（仅对最后一条消息有效，历史消息沿用 item 自身状态） */
       const latestWorkflowStatus = workflowRunResponse?.data.status
       const latestWorkflowError = workflowRunResponse?.data.error ?? undefined
       const isLatestRunning = latestWorkflowStatus === 'running'
-      const loaded: ChatMessage[] = []
-      for (const item of history) {
+      const chatMessages: ChatMessage[] = []
+      for (const item of conversationMessages) {
         const isLatest = item.id === latestMessage?.id
-        loaded.push({
+        chatMessages.push({
           id: `${item.id}-user`,
           role: 'user',
           content: item.query,
@@ -255,14 +255,14 @@ export default function Chat() {
           assistantContent = item.error || '（无回复）'
         }
 
-        loaded.push({
+        chatMessages.push({
           id: `${item.id}-assistant`,
           role: 'assistant',
           content: assistantContent,
           status: assistantStatus,
         })
       }
-      setMessages(loaded)
+      setMessages(chatMessages)
 
       if (isLatestRunning && latestMessage) {
         assistantIdRef.current = `${latestMessage.id}-assistant`

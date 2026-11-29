@@ -2,6 +2,9 @@ import { useEffect, useRef } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import remarkBreaks from 'remark-breaks'
+import remarkDirective from 'remark-directive'
+import { visit } from 'unist-util-visit'
+import type { Root } from 'mdast'
 import ChatMessageActions from './ChatMessageActions'
 
 export interface ChatMessage {
@@ -85,7 +88,14 @@ export default function ChatMessageList({
 
                         {message.content && (
                           <div className="markdown-body">
-                            <ReactMarkdown remarkPlugins={[remarkGfm, remarkBreaks]}>
+                            <ReactMarkdown
+                              remarkPlugins={[
+                                remarkGfm,
+                                remarkBreaks,
+                                remarkDirective,
+                                remarkRelatedLessonImages,
+                              ]}
+                            >
                               {message.content}
                             </ReactMarkdown>
                           </div>
@@ -126,4 +136,41 @@ export default function ChatMessageList({
       )}
     </div>
   )
+}
+
+/**
+ * 自定义 remark 插件：把 `:::related-lesson-images … :::` 容器指令
+ * 渲染为 `<div class="related-lesson-images">`，并将指令内部的所有图片
+ * 直接作为该 div 的子节点。
+ *
+ * 这样会丢弃原本包裹图片的 <p> 以及图片之间由 remark-breaks 产生的
+ * <br>/换行，保证输出的 <img> 之间没有任何换行符：
+ *   <div class="related-lesson-images"><img …><img …></div>
+ *
+ * 依赖 remark-directive 先把 `::: … :::` 解析为 containerDirective 节点，
+ * 因此本插件必须放在 remarkDirective 之后执行。
+ */
+function remarkRelatedLessonImages() {
+  return (tree: Root) => {
+    visit(tree, 'containerDirective', (node) => {
+      const directive = node as {
+        name?: string
+        children?: unknown[]
+        data?: { hName?: string; hProperties?: Record<string, unknown> }
+      }
+      if (directive.name !== 'related-lesson-images') return
+
+      // 收集指令内的全部图片节点（忽略文本、换行、break 等），
+      // 直接替换为 div 的子节点，从而去掉 <p> 与 <br>。
+      const images: unknown[] = []
+      visit(directive as never, 'image', (img) => {
+        images.push(img)
+      })
+
+      directive.children = images
+      const data = (directive.data ||= {})
+      data.hName = 'div'
+      data.hProperties = { className: 'related-lesson-images' }
+    })
+  }
 }

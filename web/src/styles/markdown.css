@@ -130,12 +130,24 @@
 
 .markdown-body img {
   max-width: 100%;
+  margin: 0 auto;
   border-radius: 8px;
   border: 1px solid #e5e7eb;
 }
 
-@media screen and (min-width: 1024px) {
+.markdown-body .related-lesson-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.markdown-body .related-lesson-images img {
+  width: calc(50% - 2px);
+  margin: 0;
+}
+
+@media screen and (max-width: 1024px) {
   .markdown-body img {
-    max-width: 50%;
+    width: 100%;
   }
 }

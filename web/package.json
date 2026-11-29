@@ -10,7 +10,6 @@
     "preview": "vite preview",
     "prepare": "cd .. && husky web/.husky"
   },
-  "dependencies": {},
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@eslint/js": "^10.0.1",
@@ -36,6 +35,7 @@
     "react-redux": "^9.3.0",
     "react-router-dom": "^7.18.3",
     "remark-breaks": "^4.0.0",
+    "remark-directive": "^3.0.0",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~6.0.2",

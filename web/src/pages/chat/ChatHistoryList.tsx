@@ -66,7 +66,6 @@ function formatUpdatedAt(timestamp?: number) {
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
   const startOfYesterday = new Date(startOfToday.getTime() - 24 * 60 * 60 * 1000)
 
-  console.log(date.getTime(), startOfToday.getTime(), startOfYesterday.getTime()) 
   if (date >= startOfToday) return '今天'
   if (date >= startOfYesterday) return '昨天'
   if (date.getFullYear() === now.getFullYear()) {
