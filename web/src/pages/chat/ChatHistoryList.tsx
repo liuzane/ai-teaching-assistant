@@ -318,8 +318,8 @@ export default function ChatHistoryList({
       >
         <div className="flex items-center justify-between h-14 px-3">
           <div className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="AI 教师助手" className="h-8 w-8" />
-            <h1 className="text-sm font-semibold text-gray-800">AI 教师助手</h1>
+            <img src="/favicon.svg" alt="AI 教学助手" className="h-8 w-8" />
+            <h1 className="text-sm font-semibold text-gray-800">AI 教学助手</h1>
           </div>
           <div className="flex items-center gap-2">
             <button

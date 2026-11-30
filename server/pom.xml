@@ -12,7 +12,7 @@
 	<artifactId>aiteachingassistant</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>ai-teaching-assistant</name>
-	<description>AI教师助手</description>
+	<description>AI教学助手</description>
 	<url>https://github.com/liuzane/ai-teaching-assistant</url>
 	<licenses>
 		<license/>

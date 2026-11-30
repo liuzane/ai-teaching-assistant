@@ -57,7 +57,7 @@ export default function ChatMessageList({
         <div className="mx-auto flex max-w-3xl flex-col gap-4">
           {messages.length === 0 && (
             <p className="py-20 text-center text-sm text-gray-400">
-              输入问题，开始和 AI 教师助手对话
+              输入问题，开始和 AI 教学助手对话
             </p>
           )}
           {messages.map((message) => {

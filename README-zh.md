@@ -1,10 +1,10 @@
-# AI 教师助手
+# AI 教学助手
 
 [English](README.md) | 简体中文
 
 面向小学教育的 AI 教学助手。项目由 React 前端、Spring Boot 后端与 Dify 工作流组成，提供**基于教材的问答**、**流式输出**与**可追溯的知识库引用**。
 
-RAG 知识库覆盖**小学 1–6 年级全学科教材**，教师和学生可以按教材内容检索知识点、追问细节，并获得有教材依据的回答，而不是模型泛化知识。
+RAG 知识库覆盖**小学 1–6 年级全学科教材**，教学和学生可以按教材内容检索知识点、追问细节，并获得有教材依据的回答，而不是模型泛化知识。
 
 ## 核心特性
 
@@ -19,7 +19,7 @@ RAG 知识库覆盖**小学 1–6 年级全学科教材**，教师和学生可�
 
 ```mermaid
 flowchart LR
-    U[教师 / 学生] --> W[React 前端<br/>Vite + Tailwind CSS]
+    U[教学 / 学生] --> W[React 前端<br/>Vite + Tailwind CSS]
     W -->|"/api 代理"| S[Spring Boot 后端]
     S -->|"JWT 鉴权 / MyBatis-Plus"| DB[(MySQL 8)]
     S -->|"WebClient + SSE"| D[Dify 应用 / 工作流]
