@@ -223,7 +223,7 @@ export default function ChatHistoryList({
             setCurrentConversation(item)
             onSelect(item)
           }}
-          className={`group relative mb-1 w-full rounded-md px-2 py-1 text-left cursor-pointer transition-colors ${
+          className={`group relative w-full rounded-md px-2 py-1 text-left cursor-pointer transition-colors ${
             active ? 'bg-blue-50' : 'hover:bg-blue-50'
           }`}
         >
