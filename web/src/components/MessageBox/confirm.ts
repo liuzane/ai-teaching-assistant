@@ -5,7 +5,6 @@ import MessageBoxModal from './MessageBox.tsx'
 export interface MessageBoxOptions {
   confirmButtonText?: string
   cancelButtonText?: string
-  type?: 'warning'
   /** 确认按钮是否使用危险操作样式 */
   danger?: boolean
 }

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 export interface DropdownItem {
   key: string
@@ -22,8 +22,39 @@ interface DropdownProps {
 /** 轻量操作菜单，支持点击外部关闭和 Escape 关闭。 */
 export default function Dropdown({ trigger, triggerLabel, items, disabled = false, onClick }: DropdownProps) {
   const [open, setOpen] = useState(false)
+  const [placement, setPlacement] = useState<'bottom' | 'top'>('bottom')
   const rootRef = useRef<HTMLDivElement>(null)
+  const triggerRef = useRef<HTMLSpanElement>(null)
   const menuId = useId()
+
+  // 判断触发器下方剩余空间是否足够展示菜单，不足则向上展开
+  const updatePlacement = useCallback(() => {
+    const rect = triggerRef.current?.getBoundingClientRect()
+    if (!rect) return
+
+    const gap = 8
+    const estimatedMenuHeight = items.length * 44 + 12
+    const spaceBelow = window.innerHeight - rect.bottom - gap
+    const spaceAbove = rect.top - gap
+
+    setPlacement(spaceBelow < estimatedMenuHeight && spaceAbove > spaceBelow ? 'top' : 'bottom')
+  }, [items.length])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    updatePlacement()
+  }, [open, updatePlacement])
+
+  useEffect(() => {
+    if (!open) return
+
+    window.addEventListener('resize', updatePlacement)
+    window.addEventListener('scroll', updatePlacement, true)
+    return () => {
+      window.removeEventListener('resize', updatePlacement)
+      window.removeEventListener('scroll', updatePlacement, true)
+    }
+  }, [open, updatePlacement])
 
   useEffect(() => {
     if (!open) return
@@ -50,6 +81,7 @@ export default function Dropdown({ trigger, triggerLabel, items, disabled = fals
   return (
     <div ref={rootRef} className="relative shrink-0" onClick={onClick}>
       <span
+        ref={triggerRef}
         role="button"
         tabIndex={disabled ? -1 : 0}
         aria-label={triggerLabel}
@@ -78,9 +110,11 @@ export default function Dropdown({ trigger, triggerLabel, items, disabled = fals
           id={menuId}
           role="menu"
           aria-label={triggerLabel}
-          className="absolute right-0 top-full z-50 mt-2 w-36 rounded-xl border border-gray-100 bg-white p-1.5 shadow-xl shadow-gray-200/70"
+          className={`absolute right-0 z-50 w-36 rounded-xl border border-gray-100 bg-white p-1.5 shadow-xl shadow-gray-200/70 ${
+            placement === 'top' ? 'bottom-full mb-2' : 'top-full mt-2'
+          }`}
         >
-          {items.map((item) => (
+          {items.map((item, index) => (
             <button
               key={item.key}
               type="button"
@@ -89,9 +123,9 @@ export default function Dropdown({ trigger, triggerLabel, items, disabled = fals
                 setOpen(false)
                 item.onSelect()
               }}
-              className={`flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+              className={`flex w-full cursor-pointer items-center gap-2 rounded-lg ${index === 0 ? '' : 'mt-1'} px-3 py-2.5 text-left text-sm transition-colors ${
                 item.danger
-                  ? 'text-red-500 hover:bg-red-50'
+                  ? 'bg-red-50 text-red-500 hover:bg-red-100'
                   : 'text-gray-700 hover:bg-gray-100'
               }`}
             >

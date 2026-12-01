@@ -13,6 +13,7 @@ const cdnExternals: (string | RegExp)[] = [
   /^react-dom(\/.*)?$/,
   /^react-redux(\/.*)?$/,
   /^react-router-dom(\/.*)?$/,
+  /^rc-select(\/.*)?$/,
   /^react-markdown(\/.*)?$/,
   /^remark-gfm(\/.*)?$/,
   /^remark-breaks(\/.*)?$/,

@@ -7,7 +7,7 @@
     <title>AI教学助手</title>
     <!-- 首屏白屏 loading 样式 -->
     <style>
-      .app-loading {
+      .screen-loading {
         position: fixed;
         inset: 0;
         z-index: 9999;
@@ -24,33 +24,33 @@
         transition: opacity 0.25s ease;
       }
 
-      .app-loading.is-hidden {
+      .screen-loading.is-hidden {
         opacity: 0;
         pointer-events: none;
       }
 
-      .app-loading-spinner {
+      .spinner {
         width: 36px;
         height: 36px;
         border: 3px solid #e5e7eb;
         border-top-color: #4f46e5;
         border-radius: 50%;
-        animation: app-loading-spin 0.8s linear infinite;
+        animation: spin-animation 0.8s linear infinite;
       }
 
-      @keyframes app-loading-spin {
+      @keyframes spin-animation {
         to {
           transform: rotate(360deg);
         }
       }
 
       @media (prefers-color-scheme: dark) {
-        .app-loading {
+        .screen-loading {
           background: #16171d;
           color: #9ca3af;
         }
 
-        .app-loading-spinner {
+        .spinner {
           border-color: #2e303a;
           border-top-color: #c084fc;
         }
@@ -68,6 +68,7 @@
           "react-dom/client": "https://esm.sh/react-dom@19/client?external=react",
           "react-redux": "https://esm.sh/react-redux@9?external=react,react-dom",
           "react-router-dom": "https://esm.sh/react-router-dom@7?external=react,react-dom",
+          "rc-select": "https://esm.sh/rc-select@14?external=react,react-dom",
           "react-markdown": "https://esm.sh/react-markdown@10?external=react",
           "remark-gfm": "https://esm.sh/remark-gfm@4",
           "remark-breaks": "https://esm.sh/remark-breaks@4",
@@ -79,8 +80,8 @@
     </script>
   </head>
   <body>
-    <div id="app-loading" class="app-loading">
-      <div class="app-loading-spinner"></div>
+    <div id="app-loading" class="screen-loading">
+      <div class="spinner"></div>
       <span>加载中…</span>
     </div>
     <div id="root"></div>

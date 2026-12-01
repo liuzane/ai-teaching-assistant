@@ -1,12 +1,12 @@
 -- Database export: ai_teaching_assistant
 -- Date: 2026-11-27 18:30:00
--- Table: student_textbook_config
+-- Table: user_textbook_config
 
 SET FOREIGN_KEY_CHECKS = 0;
 
-DROP TABLE IF EXISTS `student_textbook_config`;
+DROP TABLE IF EXISTS `user_textbook_config`;
 
-CREATE TABLE `student_textbook_config` (
+CREATE TABLE `user_textbook_config` (
   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
   `userId` int unsigned NOT NULL COMMENT '用户ID',
   `grade` tinyint unsigned NOT NULL COMMENT '年级：1-12，分别对应小学到高中',
@@ -18,8 +18,8 @@ CREATE TABLE `student_textbook_config` (
   `update_time` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
   PRIMARY KEY (`id`),
   KEY `idx_userId` (`userId`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='学生教材配置表';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='用户教材配置表';
 
-INSERT INTO `student_textbook_config` (`id`, `userId`, `grade`, `chinese_textbook_version`, `english_textbook_version`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 1, 1, '统编版', '人教版', 'admin', 'admin', '2026-11-27 18:32:32', '2026-11-27 18:32:40');
+INSERT INTO `user_textbook_config` (`id`, `userId`, `grade`, `chinese_textbook_version`, `english_textbook_version`, `create_by`, `update_by`, `create_time`, `update_time`) VALUES (1, 1, 1, '统编版', '人教版', 'admin', 'admin', '2026-11-27 18:32:32', '2026-11-27 18:32:40');
 
 SET FOREIGN_KEY_CHECKS = 1;

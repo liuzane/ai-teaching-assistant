@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useRef, useState, type FormEvent } from 'react'
 import type { ConversationListItem } from '@/api/conversation'
 import { useChatContext } from './chatContext'
-import ChatLogout from './ChatLogout'
+import UserSettings from './UserSettings'
 import MessageBox from '@/components/MessageBox'
 import Dropdown from '@/components/Dropdown'
 import Icon from '@/components/Icon'
@@ -176,7 +176,6 @@ export default function ChatHistoryList({
       await MessageBox.confirm(`确定删除对话“${name}”吗？此操作不可恢复。`, '删除对话', {
         confirmButtonText: '删除',
         cancelButtonText: '取消',
-        type: 'warning',
         danger: true,
       })
     } catch {
@@ -349,7 +348,7 @@ export default function ChatHistoryList({
         <ul className="flex-1 overflow-y-auto pl-2 pb-4 scroll-area">{renderItems()}</ul>
         <div className="lg:hidden flex items-center border-t border-gray-200 p-2">
           <span className="text-sm text-gray-600 mx-auto">{username || '-'}</span>
-          <ChatLogout />
+          <UserSettings />
         </div>
       </aside>
     </>

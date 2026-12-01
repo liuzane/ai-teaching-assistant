@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import Icon from '@/components/Icon'
 
 interface MessageBoxProps {
   /** 是否显示弹窗 */
@@ -79,15 +80,7 @@ export default function MessageBox({
         className="relative w-full max-w-[416px] rounded-lg bg-white px-6 pb-5 pt-6 shadow-2xl"
       >
         <div className="flex items-start gap-3">
-          <svg
-            viewBox="0 0 24 24"
-            className="mt-0.5 h-[22px] w-[22px] shrink-0 text-amber-500"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="10" fill="currentColor" />
-            <path d="M12 7v6" stroke="white" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="12" cy="16.5" r="1" fill="white" />
-          </svg>
+          <Icon type="warning" size={22} className="mt-0.5 shrink-0 text-amber-500" />
           <div className="min-w-0 flex-1">
             <h2 id={titleId} className="text-base font-medium leading-6 text-gray-900">
               {title}

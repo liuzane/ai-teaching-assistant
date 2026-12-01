@@ -48,7 +48,10 @@ export default function ChatMessageList({
   }, [messages])
 
   return (
-    <div ref={listRef} className="flex-1 overflow-y-auto pl-4 pr-2 py-6">
+    <div
+      ref={listRef}
+      className={`${messages.length > 0 ? '' : ''}flex-1 overflow-y-auto pl-4 pr-2 py-6`}
+    >
       {loading ? (
         <div className="flex justify-center items-center h-full">
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-gray-300 border-t-slate-600" />

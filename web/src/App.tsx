@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom'
-import AppLoading from './components/AppLoading'
+import ScreenLoading from './components/ScreenLoading'
 import AuthProtected from './pages/auth-protected'
 
 const Chat = lazy(() => import('./pages/chat'))
@@ -8,7 +8,7 @@ const Login = lazy(() => import('./pages/login'))
 
 function App() {
   return (
-    <Suspense fallback={<AppLoading />}>
+    <Suspense fallback={<ScreenLoading />}>
       <Routes>
         <Route path="/" element={<Navigate to="/chat" replace />} />
         <Route path="/login" element={<Login />} />

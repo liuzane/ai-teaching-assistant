@@ -10,8 +10,8 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-@TableName("student_textbook_config")
-public class StudentTextbookConfig extends CommonField {
+@TableName("user_textbook_config")
+public class UserTextbookConfig extends CommonField {
 
   @TableId(type = IdType.AUTO)
   private Integer id;

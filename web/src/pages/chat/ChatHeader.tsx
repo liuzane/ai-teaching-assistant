@@ -1,5 +1,5 @@
 import Icon from '@/components/Icon'
-import ChatLogout from './ChatLogout'
+import UserSettings from './UserSettings'
 
 interface ChatHeaderProps {
   /** 当前登录用户名，未就绪时显示占位符 */
@@ -44,7 +44,7 @@ export default function ChatHeader({
       </div>
       <div className="hidden lg:flex items-center">
         <span className="text-sm text-gray-600 mr-2">{username || '-'}</span>
-        <ChatLogout />
+        <UserSettings />
       </div>
       <button
         type="button"

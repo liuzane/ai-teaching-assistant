@@ -563,6 +563,8 @@ export default function Chat() {
             onStop={handleStop}
             disabled={messagesLoading || !userInfo.id}
           />
+
+          <p className="mt-auto mb-1 text-center text-xs text-gray-500">内容由 AI 生成，请核查重要信息。</p>
         </div>
       </div>
     </ChatContext.Provider>

@@ -1,0 +1,404 @@
+.app-select {
+  --app-select-height: 32px;
+  --app-select-padding-x: 11px;
+  --app-select-radius: 6px;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  color: #1f2937;
+  font-size: 14px;
+  line-height: 1.5715;
+  cursor: pointer;
+}
+
+.app-select-sm {
+  --app-select-height: 24px;
+  --app-select-padding-x: 7px;
+  --app-select-radius: 4px;
+}
+
+.app-select-lg {
+  --app-select-height: 40px;
+  --app-select-radius: 8px;
+  font-size: 16px;
+}
+
+.app-select *,
+.app-select-dropdown * {
+  box-sizing: border-box;
+}
+
+.app-select .rc-select-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: var(--app-select-height);
+  padding: 0 30px 0 var(--app-select-padding-x);
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d9d9d9;
+  border-radius: var(--app-select-radius);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.app-select:hover .rc-select-selector {
+  border-color: #4096ff;
+}
+
+.app-select.rc-select-focused .rc-select-selector,
+.app-select.rc-select-open .rc-select-selector {
+  border-color: #1677ff;
+  box-shadow: 0 0 0 2px rgb(5 145 255 / 10%);
+}
+
+.app-select .rc-select-selection-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: calc(var(--app-select-height) - 2px);
+}
+
+.app-select .rc-select-selection-search {
+  position: relative;
+  width: 100%;
+}
+
+.app-select .rc-select-selection-search-input {
+  width: 100%;
+  height: calc(var(--app-select-height) - 2px);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  appearance: none;
+  cursor: inherit;
+}
+
+.app-select .rc-select-selection-search-input::-webkit-search-cancel-button {
+  display: none;
+  appearance: none;
+}
+
+.app-select.rc-select-single .rc-select-selection-item,
+.app-select.rc-select-single .rc-select-selection-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+.app-select .rc-select-selection-placeholder {
+  color: #9ca3af;
+}
+
+.app-select .rc-select-prefix {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.app-select .rc-select-arrow {
+  position: absolute;
+  top: 50%;
+  right: var(--app-select-padding-x);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.app-select-arrow-icon {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+
+.app-select.rc-select-open .app-select-arrow-icon {
+  transform: rotate(180deg);
+}
+
+.app-select-loading-icon {
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #bfdbfe;
+  border-top-color: #1677ff;
+  border-radius: 50%;
+  animation: app-select-spin 0.8s linear infinite;
+}
+
+.app-select .rc-select-clear {
+  position: absolute;
+  top: 50%;
+  right: var(--app-select-padding-x);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  color: #9ca3af;
+  font-size: 12px;
+  background: #fff;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: color 0.2s, opacity 0.2s;
+}
+
+.app-select:hover .rc-select-clear {
+  opacity: 1;
+}
+
+.app-select .rc-select-clear:hover {
+  color: #6b7280;
+}
+
+.app-select-clear-icon,
+.app-select-clear-icon svg {
+  display: block;
+  width: 12px;
+  height: 12px;
+}
+
+/* 多选与标签模式 */
+.app-select.rc-select-multiple .rc-select-selector {
+  height: auto;
+  min-height: var(--app-select-height);
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+.app-select.rc-select-multiple .rc-select-selection-wrap {
+  height: auto;
+  min-height: calc(var(--app-select-height) - 4px);
+}
+
+.app-select .rc-select-selection-overflow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+}
+
+.app-select .rc-select-selection-overflow-item {
+  display: flex;
+  flex: none;
+  max-width: 100%;
+}
+
+.app-select.rc-select-multiple .rc-select-selection-item {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  height: calc(var(--app-select-height) - 10px);
+  min-height: 16px;
+  padding-left: 8px;
+  line-height: 1;
+  background: #f5f5f5;
+  border: 1px solid #f0f0f0;
+  border-radius: 4px;
+}
+
+.app-select .rc-select-selection-item-content {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.app-select .rc-select-selection-item-remove {
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  color: #9ca3af;
+  cursor: pointer;
+}
+
+.app-select .rc-select-selection-item-remove:hover {
+  color: #4b5563;
+}
+
+.app-select .rc-select-selection-item-disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.app-select.rc-select-multiple .rc-select-selection-search {
+  width: auto;
+  min-width: 12px;
+  max-width: 100%;
+  margin: 0;
+}
+
+.app-select.rc-select-multiple .rc-select-selection-search-input {
+  height: calc(var(--app-select-height) - 10px);
+  min-height: 16px;
+}
+
+.app-select .rc-select-selection-search-mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  white-space: pre;
+  visibility: hidden;
+}
+
+/* 校验状态 */
+.app-select-error .rc-select-selector {
+  border-color: #ef4444;
+}
+
+.app-select-error:hover .rc-select-selector {
+  border-color: #f87171;
+}
+
+.app-select-error.rc-select-focused .rc-select-selector,
+.app-select-error.rc-select-open .rc-select-selector {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 2px rgb(239 68 68 / 10%);
+}
+
+.app-select-warning .rc-select-selector {
+  border-color: #f59e0b;
+}
+
+.app-select-warning:hover .rc-select-selector {
+  border-color: #fbbf24;
+}
+
+.app-select-warning.rc-select-focused .rc-select-selector,
+.app-select-warning.rc-select-open .rc-select-selector {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 2px rgb(245 158 11 / 10%);
+}
+
+/* 禁用状态 */
+.app-select.rc-select-disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.app-select.rc-select-disabled .rc-select-selector,
+.app-select.rc-select-disabled:hover .rc-select-selector,
+.app-select.rc-select-disabled.rc-select-focused .rc-select-selector {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  box-shadow: none;
+}
+
+.app-select.rc-select-disabled .rc-select-selection-item,
+.app-select.rc-select-disabled .rc-select-selection-placeholder,
+.app-select.rc-select-disabled .rc-select-arrow {
+  color: #9ca3af;
+}
+
+.app-select.rc-select-disabled .rc-select-selection-search-input {
+  cursor: not-allowed;
+}
+
+/* 下拉菜单独立设置类名，确保挂载到 body 后仍能应用样式 */
+.app-select-dropdown {
+  position: absolute;
+  z-index: 1050;
+  padding: 4px;
+  overflow: hidden;
+  color: #1f2937;
+  font-size: 14px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px 0 rgb(0 0 0 / 8%), 0 3px 6px -4px rgb(0 0 0 / 12%), 0 9px 28px 8px rgb(0 0 0 / 5%);
+}
+
+.app-select-dropdown.rc-select-dropdown-hidden {
+  display: none;
+}
+
+.app-select-dropdown .rc-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 5px 12px;
+  line-height: 22px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.app-select-dropdown .rc-select-item + .rc-select-item {
+  margin-top: 4px;
+}
+
+.app-select-dropdown .rc-select-item-option-active:not(.rc-select-item-option-disabled) {
+  background: #f5f5f5;
+}
+
+.app-select-dropdown .rc-select-item-option-selected:not(.rc-select-item-option-disabled) {
+  color: #1677ff;
+  font-weight: 600;
+  background: #e6f4ff;
+}
+
+.app-select-dropdown .rc-select-item-option-content {
+  flex: auto;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.app-select-dropdown .rc-select-item-option-state {
+  display: flex;
+  flex: none;
+  align-items: center;
+  margin-left: 8px;
+  color: #1677ff;
+}
+
+.app-select-option-check {
+  width: 14px;
+  height: 14px;
+}
+
+.app-select-dropdown .rc-select-item-option-disabled {
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.app-select-dropdown .rc-select-item-option-grouped {
+  padding-left: 24px;
+}
+
+.app-select-dropdown .rc-select-item-group {
+  min-height: 28px;
+  color: #6b7280;
+  font-size: 12px;
+  cursor: default;
+}
+
+.app-select-dropdown .rc-select-item-empty {
+  justify-content: center;
+  color: #9ca3af;
+  cursor: default;
+}
+
+@keyframes app-select-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

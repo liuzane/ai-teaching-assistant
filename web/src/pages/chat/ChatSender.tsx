@@ -103,7 +103,6 @@ export default function ChatSender({
           )}
         </div>
       </form>
-      <p className="text-xs text-gray-500 text-center my-1">内容由 AI 生成，请仔细甄别</p>
     </div>
   )
 }

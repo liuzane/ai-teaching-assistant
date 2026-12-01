@@ -11,9 +11,9 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.liuzane.aiteachingassistant.mapper.StudentTextbookConfigMapper;
+import com.liuzane.aiteachingassistant.mapper.UserTextbookConfigMapper;
 import com.liuzane.aiteachingassistant.model.dto.response.WorkflowRunDetailResponse;
-import com.liuzane.aiteachingassistant.model.entity.StudentTextbookConfig;
+import com.liuzane.aiteachingassistant.model.entity.UserTextbookConfig;
 import com.liuzane.aiteachingassistant.service.DifyChatService;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -48,7 +48,7 @@ public class DifyChatServiceImpl implements DifyChatService {
 
   private final RedisTemplate<String, String> redisTemplate;
 
-  private final StudentTextbookConfigMapper studentTextbookConfigMapper;
+  private final UserTextbookConfigMapper userTextbookConfigMapper;
 
   private final WebClient webClient = WebClient.create();
   private final ObjectMapper objectMapper = new ObjectMapper();
@@ -138,7 +138,7 @@ public class DifyChatServiceImpl implements DifyChatService {
   }
 
   /**
-   * 构建 Dify 的 inputs 参数：按 userId 读取 student_textbook_config 表中该用户的配置，
+   * 构建 Dify 的 inputs 参数：按 userId 读取 user_textbook_config 表中该用户的配置，
    * 将除 id、userId、createTime、updateTime 之外的字段放入 inputs。
    */
   private Map<String, Object> buildInputs(String userId) {
@@ -146,9 +146,9 @@ public class DifyChatServiceImpl implements DifyChatService {
     if (userId == null || userId.isBlank()) {
       return inputs;
     }
-    StudentTextbookConfig config = studentTextbookConfigMapper.selectOne(
-      new LambdaQueryWrapper<StudentTextbookConfig>()
-        .eq(StudentTextbookConfig::getUserId, Integer.valueOf(userId.trim()))
+    UserTextbookConfig config = userTextbookConfigMapper.selectOne(
+      new LambdaQueryWrapper<UserTextbookConfig>()
+        .eq(UserTextbookConfig::getUserId, Integer.valueOf(userId.trim()))
     );
     if (config == null) {
       return inputs;
