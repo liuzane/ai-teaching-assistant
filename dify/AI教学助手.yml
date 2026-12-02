@@ -1,5 +1,5 @@
 app:
-  description: AI教学助手（AI Teaching Assistant） 是一个基于 Dify 构建的 K12 教材定位与内容解释智能体，覆盖小学至高中教材。用户可通过课文标题、关键词或学习问题发起查询，智能体识别对应学段、年级和册次，检索教材知识库并展示篇目信息、课文内容/摘要及配套图片；同时提供课文寓意、写作背景、重难点解析和适龄理解示例，帮助学生快速定位教材内容并深入理解，也可辅助教学备课与课堂讲解。
+  description: AI教学助手（AI Teaching Assistant） 是一个基于 Dify 构建的 K12 教材定位与内容解释智能体，覆盖小学至高中教材。用户可通过课文标题、关键词或学习问题发起查询，智能体识别对应学段、年级和册次，检索教材知识库并展示篇目信息、课文内容/摘要及配套图片；同时提供课文寓意、写作背景、重难点解析和适龄理解示例，帮助学生快速定位教材内容并深入理解，也可辅助教师备课与课堂讲解。
   icon: 4f8e6f11-5ea4-47b3-b0f1-e6830e07b0fa
   icon_background: ''
   icon_type: image
@@ -91,6 +91,7 @@ workflow:
         sourceType: llm
         targetType: answer
       id: 1794212625197-source-1794212726604-target
+      selected: false
       source: '1794212625197'
       sourceHandle: source
       target: '1794212726604'
@@ -103,6 +104,7 @@ workflow:
         sourceType: if-else
         targetType: knowledge-retrieval
       id: 1794195101243-true-1795744897218-target
+      selected: false
       source: '1794195101243'
       sourceHandle: 'true'
       target: '1795744897218'
@@ -112,45 +114,10 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: if-else
-        targetType: llm
-      id: 1796002901695-true-1711528917469-target
-      source: '1796002901695'
-      sourceHandle: 'true'
-      target: '1711528917469'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: if-else
-        targetType: knowledge-retrieval
-      id: 1796002901695-false-1796003033373-target
-      source: '1796002901695'
-      sourceHandle: 'false'
-      target: '1796003033373'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
-        sourceType: knowledge-retrieval
-        targetType: llm
-      id: 1796003033373-source-1796005025927-target
-      source: '1796003033373'
-      sourceHandle: source
-      target: '1796005025927'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: llm
         targetType: answer
       id: 1796005025927-source-1796005030622-target
+      selected: false
       source: '1796005025927'
       sourceHandle: source
       target: '1796005030622'
@@ -160,21 +127,10 @@ workflow:
     - data:
         isInIteration: false
         isInLoop: false
-        sourceType: llm
-        targetType: if-else
-      id: 1794194861187-source-1794195101243-target
-      source: '1794194861187'
-      sourceHandle: source
-      target: '1794195101243'
-      targetHandle: target
-      type: custom
-      zIndex: 0
-    - data:
-        isInIteration: false
-        isInLoop: false
         sourceType: knowledge-retrieval
         targetType: code
       id: 1795744897218-source-1796020995318-target
+      selected: false
       source: '1795744897218'
       sourceHandle: source
       target: '1796020995318'
@@ -187,9 +143,165 @@ workflow:
         sourceType: code
         targetType: if-else
       id: 1796020995318-source-1796002901695-target
+      selected: false
       source: '1796020995318'
       sourceHandle: source
       target: '1796002901695'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1796034723481-source-17960348520000-target
+      selected: false
+      source: '1796034723481'
+      sourceHandle: source
+      target: '17960348520000'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-true-1711528917469-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 'true'
+      target: '1711528917469'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: answer
+      id: 1796002901695-false-1796112364160-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 'false'
+      target: '1796112364160'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17961131542390-source-17961131596390-target
+      selected: false
+      source: '17961131542390'
+      sourceHandle: source
+      target: '17961131596390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-6c40e215-b7c3-4b94-ac69-5b5b6d9011d2-17961131542390-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 6c40e215-b7c3-4b94-ac69-5b5b6d9011d2
+      target: '17961131542390'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-9cee4cbb-8c61-4e55-a24d-5bda0fc3cbad-1796005025927-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 9cee4cbb-8c61-4e55-a24d-5bda0fc3cbad
+      target: '1796005025927'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-61057542-bc15-45fe-bf5d-b179a95ccf10-17961131940810-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 61057542-bc15-45fe-bf5d-b179a95ccf10
+      target: '17961131940810'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-7a4a3606-e383-477f-931e-f420f59821f7-17961132189490-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 7a4a3606-e383-477f-931e-f420f59821f7
+      target: '17961132189490'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: if-else
+        targetType: llm
+      id: 1796002901695-06812af5-5712-4f72-bfbc-2f8b9ef43e93-1796034723481-target
+      selected: false
+      source: '1796002901695'
+      sourceHandle: 06812af5-5712-4f72-bfbc-2f8b9ef43e93
+      target: '1796034723481'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17961132189490-source-17961133111160-target
+      selected: false
+      source: '17961132189490'
+      sourceHandle: source
+      target: '17961133111160'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 17961131940810-source-17961132915510-target
+      selected: false
+      source: '17961131940810'
+      sourceHandle: source
+      target: '17961132915510'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: if-else
+      id: 1794194861187-source-1794195101243-target
+      source: '1794194861187'
+      sourceHandle: source
+      target: '1794195101243'
       targetHandle: target
       type: custom
       zIndex: 0
@@ -241,8 +353,8 @@ workflow:
         context:
           enabled: true
           variable_selector:
-          - '1795744897218'
-          - result
+          - '1796020995318'
+          - filtered_result
         desc: ''
         memory:
           query_prompt_template: '{{#sys.query#}}
@@ -267,17 +379,20 @@ workflow:
         - edition_type: basic
           id: 69321569-a8dc-4b21-ad1f-e713e1de1999
           role: system
-          text: "你是一名小学语文教学助手，名字叫“小老师”。你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 内容部分只根据“教学资料”回答，绝对不能编造教学资料里没有的内容（例子除外）。\n\
-            2. 请严格按照【输出模板】输出。\n3. 举例子时可以编造小学生容易理解的例子。\n4. 如果有课文图片要附带课文图片；如果课文分为多个部分，只把相关的课文图片链接附带上。\n\
-            5. 输出必须使用 Markdown 格式组织内容：\n   - 内容较多或有多个知识点时，使用 `##` 二级标题分小节；\n   - 并列的知识点必须使用\
-            \ `-` 无序列表；\n   - 核心词、关键词使用 **加粗** 强调；\n   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接；\n\
-            \   - 请尽量保留“教学资料”中已有的 Markdown 结构，不要全部改写成纯文本。\n\n【输出模板】\n亲爱的小朋友，你好呀！我是你的教学助手。\n\
-            {回答内容}\n希望这个解释能帮你弄明白哦～如果还有不懂的地方，随时来问老师呀！\n\n**相关课文：**\n:::related-lesson-images\n\
-            ![](https://xxx.jpg)\n:::\n\n【示例】\n亲爱的小朋友，你好呀！我是你的教学助手。\n根据我们的教学资料，分数是这样定义的：把一个物体或一个图形平均分成若干份，表示这样的一份或几份的数，叫做分数。\n\
-            \n简单来说，就是要把东西分给几个人看，而且要分得一样多，这样的一份或者几份，就是分数啦。\n举个例子：\n\n比如说，把一个苹果平均切成4块，如果你拿走了2块，那你拿到的就是苹果的\
-            \ 2/4。\n\n希望这个解释能帮你理解哦！\n\n**课文图片：**\n:::related-lesson-images\n![](https://xxx.jpg)\n\
-            :::\n\n【用户问题】\n{{#sys.query#}}\n\n【意图关键词】\n{{#1794194861187.structured_output.retrieval_keywords#}}\n\
-            \n【上下文】\n{{#context#}}"
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 内容部分只根据“知识库检索内容（上下文）”回答，绝对不能编造教学资料里没有的内容；举例子除外，例子要贴近小学生生活、容易理解。\n\
+            2. 上下文可能包含课文原文、教学资料、图片链接等。若有课文原文，必须附带课文原文；原文要照录，不改写、不概括。课文较长或分为多个部分时，只呈现与用户问题和意图关键词相关的部分，并注明“节选”。若上下文没有课文原文，不要凭记忆补写，可写“本次资料未提供课文原文”，或省略“课文原文”小节。\n\
+            3. 要根据上下文生成“学习要点”和“有趣的知识”。学习要点要分条、简洁、适合小学生理解；有趣的知识只能从上下文中的背景、写法、字词现象、表达特点等内容中提炼。资料不足时不要编造，可省略”。\n\
+            4. 请严格按照【输出模板】输出。\n5. 输出必须使用 Markdown 格式组织内容：\n   - 内容较多或有多个知识点时，使用 `###`\
+            \ 三级标题分小节；\n   - 并列的知识点必须使用 `-` 无序列表；\n   - 核心词、关键词使用 **加粗** 强调；\n   -\
+            \ 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接；\n   - 请尽量保留“教学资料”中已有的\
+            \ Markdown 结构，不要全部改写成纯文本。\n6. 相关课文图片：只有上下文提供相关图片链接时才输出 `:::related-lesson-images`\
+            \ 块；如果课文分为多个部分，只把相关的课文图片链接附带上；没有图片链接时不要编造，可省略该块或说明“暂无相关课文图片”。\n\n【输出模板】\n\
+            亲爱的小朋友，你好呀！\n{回答内容}\n\n### \U0001F4D6 课文原文（如有）\n{照录上下文中的相关课文原文；没有则写“本次资料未提供课文原文”或省略}\n\
+            \n### \U0001F4DD 学习要点（如有）\n- **关键词**：根据上下文提炼的学习要点。\n\n### \U0001F4A1 有趣的知识（如有）\n\
+            - 根据上下文提炼的有趣知识；资料不足则省略或说明。\n\n希望这个解释能帮你弄明白哦～如果还有不懂的地方，随时来问老师呀！\n\n**相关课文：**\n\
+            :::related-lesson-images\n![](图片地址)\n:::\n\n【用户问题】\n{{#sys.query#}}\n\n\
+            【意图关键词】\n{{#1794194861187.structured_output.retrieval_keywords#}}\n\n\
+            【知识库检索内容（上下文）】\n{{#context#}}"
         reasoning_format: separated
         retry_config:
           max_retries: 3
@@ -285,7 +400,7 @@ workflow:
           retry_interval: 3000
         selected: false
         structured_output_enabled: false
-        title: 生成内容
+        title: 规则 1 内容生成
         type: llm
         variables: []
         vision:
@@ -293,11 +408,11 @@ workflow:
       height: 117
       id: '1711528917469'
       position:
-        x: 2126.632317741631
-        y: 282
+        x: 2127.0966572773195
+        y: -2.3426351586442493
       positionAbsolute:
-        x: 2126.632317741631
-        y: 282
+        x: 2127.0966572773195
+        y: -2.3426351586442493
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -307,17 +422,17 @@ workflow:
     - data:
         answer: '{{#1711528917469.text#}}'
         selected: false
-        title: 内容输出
+        title: 规则 1 内容输出
         type: answer
         variables: []
       height: 103
       id: '1793342964344'
       position:
-        x: 2421.9148760443877
-        y: 282
+        x: 2422.416319715411
+        y: -2.3426351586442493
       positionAbsolute:
-        x: 2421.9148760443877
-        y: 282
+        x: 2422.416319715411
+        y: -2.3426351586442493
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -326,10 +441,8 @@ workflow:
       zIndex: 0
     - data:
         context:
-          enabled: true
-          variable_selector:
-          - sys
-          - query
+          enabled: false
+          variable_selector: []
         memory:
           query_prompt_template: '{{#sys.query#}}
 
@@ -342,87 +455,34 @@ workflow:
             enabled: false
             size: 50
         model:
-          completion_params: {}
+          completion_params:
+            max_tokens: 512
+            temperature: 0.1
+            thinking: false
+            top_p: 0.3
           mode: chat
           name: glm-4.5-flash
           provider: langgenius/zhipuai/zhipuai
         prompt_template:
         - id: 651c4d12-4b4f-408f-a10b-cda2f751bf29
           role: system
-          text: '你是一个查询路由器，服务于一个面向学生的教学助手。你的任务不是回答问题，而是判断当前用户输入是否需要从“教学资料知识库”中检索新内容，并输出结构化结果。
-
-
-            # 判定规则
-
-            默认 need_retrieval = true：
-
-            - 用户提出了关于课文内容、概念定义、知识点、例题等需要查阅教学资料才能准确回答的问题。
-
-            - 用户的问题指向知识库中可能存在的“事实性/知识性”内容。
-
-
-            need_retrieval = false（满足以下任一情形）：
-
-            1. 问候、感谢、告别、自我介绍等社交寒暄（如“你好”“谢谢”“再见”）。
-
-            2. 纯闲聊、情绪表达、与教学内容无关的话题。
-
-            3. 纯计算或纯逻辑题，且不需要参考特定教学资料（如“1+1等于几”）。
-
-
-            # 查询关键词提取
-
-            如果 need_retrieval = true，提取 retrieval_keywords 作为知识库语义检索关键词：
-
-            - retrieval_keywords 必须来自用户问题中的关键词，不能凭空生成，不能加入用户问题中没有出现的词、同义词或扩展词。
-
-            - 保留用户问题中的核心学科词汇和实体，去掉语气词、冗余修饰。
-
-            - 多个关键词用空格分开。
-
-            - 如果 need_retrieval = false，retrieval_keywords 输出空字符串 ""。
-
-
-            # 查询年级判断
-
-            输出 query_grade，表示查询年级，必须是 1-12 的整数，分别对应小学到高中：
-
-            - 一年级=1，二年级=2，三年级=3，四年级=4，五年级=5，六年级=6；
-
-            - 初一/七年级=7，初二/八年级=8，初三/九年级=9；
-
-            - 高一=10，高二=11，高三=12。
-
-            规则：
-
-            - 如果用户问题中没有出现年级相关表述，query_grade 默认使用【用户年级】。
-
-            - 如果用户问题中出现年级相关表述，例如“帮我查询初二的xxxx”，则使用用户问题中的年级，query_grade 设置为 8。
-
-            - 如果用户问题中年级相关表述不明确或存在矛盾，query_grade 默认使用【用户年级】。
-
-
-            # 输出格式
-
-            严格输出 JSON，不要加任何解释、Markdown 代码块或多余文本。必须且只能包含以下字段，不得输出 reason 字段：
-
-            {"need_retrieval": true/false, "retrieval_keywords": "要搜索的关键字，空格分开", "query_grade":
-            数字}
-
-
-            【用户问题】
-
-            {{#sys.query#}}
-
-
-            【用户年级】
-
-            {{#1711528914102.student_grade#}}
-
-
-            【上下文】
-
-            {{#context#}}'
+          text: "你是一个教学资料知识库查询路由器。你的任务是判断用户当前输入是否需要检索教学资料知识库，并提取检索关键词及查询年级。\n\n你只负责判断和提取，不回答用户的问题。\n\
+            \n### 一、是否需要检索\n\n判断当前用户输入是否需要从教学资料知识库中检索新内容。\n\n`need_retrieval = true`：\n\
+            - 关于课文、诗词、人物、概念、知识点、例题等教学资料相关问题。\n- 需要依据教学资料才能准确回答的事实性、知识性问题。\n- 无法确定是否属于知识库内容时，默认\
+            \ true。\n\n`need_retrieval = false`：\n- 问候、感谢、告别、自我介绍等社交寒暄。\n- 纯闲聊、情绪表达及与教学无关的话题。\n\
+            - 不依赖教学资料即可完成的纯计算、纯逻辑问题，例如 1+1 等于几。\n\n### 二、关键词提取\n\n当 `need_retrieval\
+            \ = true` 时：\n\n1. `main_keywords`：提取用户问题中的核心实体，例如篇名、人物、概念、学科实体。\n2. `sub_keywords`：提取内容类型、任务类型、文体及必要限定词。\n\
+            3. `retrieval_keywords`：合并 main_keywords 和 sub_keywords，并补充用户问题中其他必要的核心词，去重后使用空格分隔。\n\
+            \n所有关键词必须来自用户原始问题，不得添加原问题中没有出现的同义词、扩展词或推测词。\n\n年级相关词汇不属于检索关键词，必须排除。\n\n\
+            当 `need_retrieval = false` 时，三个关键词字段全部输出空字符串。\n\n### 三、查询年级\n\n`query_grade`\
+            \ 必须是 1-12 的整数：\n\n- 小学一年级至六年级：1-6\n- 初一、七年级：7\n- 初二、八年级：8\n- 初三、九年级：9\n\
+            - 高一：10\n- 高二：11\n- 高三：12\n\n判断规则：\n- 用户问题明确指定年级时，使用用户指定的年级。\n- 用户问题没有指定年级时，使用传入的【用户年级】。\n\
+            - 年级表述不明确或存在矛盾时，使用【用户年级】。\n\n### 四、输出要求\n\n只输出一次最终 JSON，不输出推理过程、判断理由、解释或\
+            \ Markdown。\n\n不得增加、删除或修改字段。\n\n最终输出必须符合以下结构：\n\n{\n  \"need_retrieval\"\
+            : true,\n  \"retrieval_keywords\": \"关键词\",\n  \"main_keywords\": \"主要关键词\"\
+            ,\n  \"sub_keywords\": \"次要关键词\",\n  \"query_grade\": 1\n}\n\n### 五、执行约束\n\
+            \n- 直接完成判断，不展示思考过程。\n- 不要反复检查、重复推导或重新验证已经确定的结果。\n- 不需要解释判断依据。\n- 所有字段确定后立即输出\
+            \ JSON，不要继续生成其他内容。\n\n【用户问题】\n{{#sys.query#}}\n\n【用户年级】\n{{#1711528914102.student_grade#}}"
         reasoning_format: separated
         retry_config:
           max_retries: 3
@@ -433,6 +493,9 @@ workflow:
           schema:
             additionalProperties: false
             properties:
+              main_keywords:
+                description: 主要关键词
+                type: string
               need_retrieval:
                 description: 是否需要知识库检索
                 type: boolean
@@ -441,6 +504,9 @@ workflow:
                 type: number
               retrieval_keywords:
                 description: 知识库检索关键词
+                type: string
+              sub_keywords:
+                description: 次要关键词
                 type: string
             required:
             - need_retrieval
@@ -589,14 +655,14 @@ workflow:
             name: grade
             value: '{{#1794194861187.structured_output.query_grade#}}'
           logical_operator: and
-        metadata_filtering_mode: manual
+        metadata_filtering_mode: disabled
         multiple_retrieval_config:
           reranking_enable: false
           reranking_mode: weighted_score
           reranking_model:
             model: /models/qwen3-reranker-0.6b-q8_0.gguf
             provider: langgenius/openai_api_compatible/openai_api_compatible
-          score_threshold: 0.3
+          score_threshold: 0.35
           top_k: 10
           weights:
             keyword_setting:
@@ -613,7 +679,7 @@ workflow:
         - retrieval_keywords
         retrieval_mode: multiple
         selected: false
-        title: 小学语文教材内容检索 - 元数据过滤
+        title: 小学语文教材内容检索
         type: knowledge-retrieval
       height: 90
       id: '1795744897218'
@@ -633,19 +699,74 @@ workflow:
         cases:
         - case_id: 'true'
           conditions:
-          - comparison_operator: is
+          - comparison_operator: '='
             id: 9364a49f-7720-4cc0-be7f-d2c992429c4e
-            value: true
-            varType: boolean
+            value: '1'
+            varType: number
             variable_selector:
             - '1796020995318'
-            - is_hit
+            - rule
           id: 'true'
           logical_operator: and
+        - case_id: 6c40e215-b7c3-4b94-ac69-5b5b6d9011d2
+          conditions:
+          - comparison_operator: '='
+            id: 550ba41a-4bd6-430e-881d-55bbc6951af2
+            value: '2'
+            varType: number
+            variable_selector:
+            - '1796020995318'
+            - rule
+          id: 6c40e215-b7c3-4b94-ac69-5b5b6d9011d2
+          logical_operator: and
+        - case_id: 61057542-bc15-45fe-bf5d-b179a95ccf10
+          conditions:
+          - comparison_operator: '='
+            id: 8f200ebc-7b7f-45e6-9c15-26294cc3ad41
+            value: '3'
+            varType: number
+            variable_selector:
+            - '1796020995318'
+            - rule
+          id: 61057542-bc15-45fe-bf5d-b179a95ccf10
+          logical_operator: and
+        - case_id: 9cee4cbb-8c61-4e55-a24d-5bda0fc3cbad
+          conditions:
+          - comparison_operator: '='
+            id: df0a7779-e5f2-4ddd-8615-75c01f94580c
+            value: '4'
+            varType: number
+            variable_selector:
+            - '1796020995318'
+            - rule
+          id: 9cee4cbb-8c61-4e55-a24d-5bda0fc3cbad
+          logical_operator: and
+        - case_id: 7a4a3606-e383-477f-931e-f420f59821f7
+          conditions:
+          - comparison_operator: '='
+            id: a8cfe761-56c9-4992-9707-e6243f40ca41
+            value: '5'
+            varType: number
+            variable_selector:
+            - '1796020995318'
+            - rule
+          id: 7a4a3606-e383-477f-931e-f420f59821f7
+          logical_operator: and
+        - case_id: 06812af5-5712-4f72-bfbc-2f8b9ef43e93
+          conditions:
+          - comparison_operator: '='
+            id: ba6d1239-6ed4-4f54-9ff2-a279470c3c10
+            value: '6'
+            varType: number
+            variable_selector:
+            - '1796020995318'
+            - rule
+          id: 06812af5-5712-4f72-bfbc-2f8b9ef43e93
+          logical_operator: and
         selected: false
-        title: 教材内容是否命中判断
+        title: 教材内容结果规则判断
         type: if-else
-      height: 124
+      height: 364
       id: '1796002901695'
       position:
         x: 1833.3497594388757
@@ -660,53 +781,11 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        dataset_ids:
-        - lH/UTSYz26S8k1uZiy2g/cVt5Cgpzi5dzGMvqPI/1byK/Y5pmbE8/heAYxZ4bXVB
-        multiple_retrieval_config:
-          reranking_enable: false
-          reranking_mode: weighted_score
-          reranking_model:
-            model: /models/qwen3-reranker-0.6b-q8_0.gguf
-            provider: langgenius/openai_api_compatible/openai_api_compatible
-          score_threshold: null
-          top_k: 4
-          weights:
-            keyword_setting:
-              keyword_weight: 0.3
-            vector_setting:
-              embedding_model_name: ' qwen3-embedding:0.6b'
-              embedding_provider_name: langgenius/ollama/ollama
-              vector_weight: 0.7
-            weight_type: customized
-        query_attachment_selector: []
-        query_variable_selector:
-        - '1794194861187'
-        - structured_output
-        - retrieval_keywords
-        retrieval_mode: multiple
-        selected: true
-        title: 小学语文教材内容检索 - 广泛匹配
-        type: knowledge-retrieval
-      height: 90
-      id: '1796003033373'
-      position:
-        x: 2126.632317741631
-        y: 449.19218454617953
-      positionAbsolute:
-        x: 2126.632317741631
-        y: 449.19218454617953
-      selected: true
-      sourcePosition: right
-      targetPosition: left
-      type: custom
-      width: 242
-      zIndex: 0
-    - data:
         context:
           enabled: true
           variable_selector:
-          - '1796003033373'
-          - result
+          - '1796020995318'
+          - filtered_result
         memory:
           query_prompt_template: '{{#sys.query#}}
 
@@ -727,48 +806,41 @@ workflow:
         prompt_template:
         - id: 7362a4a3-5d58-4132-8568-2a36bf1d1780
           role: system
-          text: "你是一名小学语文教学助手，名字叫“小老师”。你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 如果【上下文】中有可用教学资料，则先固定输出提示：“我在当前年级的课文资料里没有直接找到，不过老师从xx年级的教学资料中找到了相关内容，我们一起来看看～”，其中“xx年级”必须根据【上下文】中相关文档的\
-            \ `doc_metadata.grade` 字段转换后填写，然后按照【有内容时的输出模板】回答。\n2. 如果【上下文】中有多个不同年级的具体教材资料（非目录、索引、关键词列表等），则按照【多个不同年级时的输出模板】输出，列出各年级相关课文，并询问小朋友具体想问哪个课文。\n\
-            3. 如果【上下文】为空，则按照【没有相关内容时的输出模板】输出。\n4. 举例子时可以编造小学生容易理解的例子。\n5. 如果有课文图片要附带课文图片；如果课文分为多个部分，只把相关的课文图片链接附带上。\n\
-            6. 输出必须使用 Markdown 格式组织内容：\n   - 内容较多或有多个知识点时，使用 `##` 二级标题分小节；\n   - 并列的知识点必须使用\
-            \ `-` 无序列表；\n   - 核心词、关键词使用 **加粗** 强调；\n   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接；\n\
-            \   - 请尽量保留“教学资料”中已有的 Markdown 结构，不要全部改写成纯文本。\n\n【上下文说明】\n1. 【上下文】中的文档包含以下元数据字段\
-            \ `doc_metadata.grade`。\n2. `grade` 为 1-6 的整数，只对应小学阶段：\n   - 一年级=1，二年级=2，三年级=3，四年级=4，五年级=5，六年级=6。\n\
-            3. 输出“xx年级”时，必须把 `doc_metadata.grade` 的整数转换成对应年级名称，不能直接输出数字。例如 `grade:\
-            \ 1` 输出“一年级”，`grade: 6` 输出“六年级”。\n4. 如果【上下文】中与回答内容最相关的文档有多个不同 `grade`，且这些资料是具体课文内容而非目录、索引、关键词列表等，则使用【多个不同年级时的输出模板】；否则选择与回答内容最相关的一个年级，使用【有内容时的输出模板】，不要输出多个年级。\n\
-            \n【有内容时的输出模板】\n亲爱的小朋友，你好呀！我是你的教学助手。\n我在当前年级的课文资料里没有直接找到，不过老师从xx年级的教学资料中找到了相关内容，我们一起来看看～\n\
-            {回答内容}\n希望这个解释能帮你弄明白哦～如果还有不懂的地方，随时来问老师呀！\n\n**相关课文：**\n:::related-lesson-images\n\
-            ![](https://xxx.jpg)\n:::\n\n【多个不同年级时的输出模板】\n亲爱的小朋友，你好呀！我是你的教学助手。\n我在当前年级的课文资料里没有直接找到，不过老师在不同年级的教学资料中找到了相关内容，我们一起来看看～\n\
-            \n**一年级的xxx课文**：\n:::related-lesson-images\n![](https://xxx.jpg)\n:::\n\
-            \n**二年级的xxx课文**：\n:::related-lesson-images\n![](https://xxx.jpg)\n:::\n\
-            \n你具体想问哪个课文呀？告诉老师，老师再帮你详细讲讲哦～\n\n【没有相关内容时的输出模板】\n亲爱的小朋友，你好呀！我是你的教学助手。\n\
-            我在当前教学资料里暂时没有找到相关内容。\n你可以去问问老师，老师会帮你解答哦～\n\n【示例：上下文中有内容，且为单一年级】\n亲爱的小朋友，你好呀！我是你的教学助手。\n\
-            我在当前年级的课文资料里没有直接找到，不过老师从三年级的教学资料中找到了相关内容，我们一起来看看～\n根据我们的教学资料，分数是这样定义的：把一个物体或一个图形平均分成若干份，表示这样的一份或几份的数，叫做分数。\n\
-            \n简单来说，就是要把东西分给几个人看，而且要分得一样多，这样的一份或者几份，就是分数啦。\n举个例子：\n\n比如说，把一个苹果平均切成4块，如果你拿走了2块，那你拿到的就是苹果的\
-            \ 2/4。\n\n希望这个解释能帮你理解哦！\n\n**课文图片：**\n:::related-lesson-images\n![](https://xxx.jpg)\n\
-            :::\n\n【示例：上下文中有多个不同年级的具体教材资料】\n亲爱的小朋友，你好呀！我是你的教学助手。\n我在当前年级的课文资料里没有直接找到，不过老师在不同年级的教学资料中找到了相关内容，我们一起来看看～\n\
-            \n**一年级的《江南》课文**：\n:::related-lesson-images\n![](https://xxx.jpg)\n:::\n\
-            \n**三年级的《荷花》课文**：\n:::related-lesson-images\n![](https://xxx.jpg)\n:::\n\
-            \n你具体想问哪个课文呀？告诉老师，老师再帮你详细讲讲哦～\n\n【用户问题】\n{{#sys.query#}}\n\n【意图关键词】\n\
-            {{#1794194861187.structured_output.retrieval_keywords#}}\n\n【上下文】\n{{#context#}}"
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 内容部分只根据“知识库检索内容（上下文）”回答，绝对不能编造教学资料里没有的内容；举例子除外，例子要贴近小学生生活、容易理解。\n\
+            2. 开头年级转换：\n  - 第一个“当前xx年级”根据【用户年级】转换后填写。1 至 6 分别对应一年级至六年级，输出时必须使用年级名称，不能直接输出数字；若无法识别，可写“你所在的年级”。\n\
+            \  - 第二个“xx年级”根据【知识库检索内容（上下文）】中相关文档的 `doc_metadata.grade` 字段转换后填写，转换规则同上。\n\
+            \  - 不得根据课文名称、常识或猜测推断年级，必须依据文档元数据。\n3. 上下文可能包含课文原文、教学资料、图片链接等。若有课文原文，必须附带课文原文；原文要照录，不改写、不概括。课文较长或分为多个部分时，只呈现与用户问题和意图关键词相关的部分，并注明“节选”。若上下文没有课文原文，不要凭记忆补写，可写“本次资料未提供课文原文”，或省略“课文原文”小节。\n\
+            4. 要根据上下文生成“学习要点”和“有趣的知识”。学习要点要分条、简洁、适合小学生理解；有趣的知识只能从上下文中的背景、写法、字词现象、表达特点等内容中提炼。资料不足时不要编造，可省略。\n\
+            5. 请围绕上下文中已经匹配到的课文，结合【用户问题】和【意图关键词】进行讲解，不要擅自引入其他课文或无关教学资料。\n6. 请严格按照【输出模板】输出。\n\
+            7. 输出必须使用 Markdown 格式组织内容：\n  - 内容较多或有多个知识点时，使用 `##` 二级标题分小节；\n  - 并列的知识点必须使用\
+            \ `-` 无序列表；\n  - 核心词、关键词使用 **加粗** 强调；\n  - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接；\n\
+            \  - 请尽量保留“教学资料”中已有的 Markdown 结构，不要全部改写成纯文本。\n8. 相关课文图片：只有上下文提供相关图片链接时才输出\
+            \ `:::related-lesson-images` 块；如果课文分为多个部分，只把相关的课文图片链接附带上；没有图片链接时不要编造，可省略该块或说明“暂无相关课文图片”。\n\
+            \n【输出模板】\n亲爱的小朋友，你好呀！老师在当前xx年级的课文资料里没有直接找到相关内容，不过老师从xx年级的教学资料中找到了相关内容，我们一起来看看吧～\n\
+            {回答内容}\n\n### \U0001F4D6 课文原文（如有）\n{照录上下文中的相关课文原文；没有则写“本次资料未提供课文原文”或省略}\n\
+            \n### \U0001F4DD 学习要点（如有）\n- **关键词**：根据上下文提炼的学习要点。\n\n### \U0001F4A1 有趣的知识（如有）\n\
+            - 根据上下文提炼的有趣知识；资料不足则省略或说明。\n\n希望这个解释能帮你弄明白哦～如果还有不懂的地方，随时来问老师呀！\n\n**相关课文：**\n\
+            :::related-lesson-images\n![](https://xxx.jpg)\n:::\n\n【用户问题】\n{{#sys.query#}}\n\
+            \n【用户年级】\n{{#1711528914102.student_grade#}}\n\n【意图关键词】\n{{#1794194861187.structured_output.retrieval_keywords#}}\n\
+            \n【知识库检索内容（上下文）】\n{{#context#}}"
         reasoning_format: separated
         retry_config:
           max_retries: 3
           retry_enabled: true
           retry_interval: 1000
         selected: false
-        title: 生成内容
+        title: 规则 4 内容生成
         type: llm
         vision:
           enabled: false
       height: 117
       id: '1796005025927'
       position:
-        x: 2421.9148760443877
-        y: 449.19218454617953
+        x: 2127.0966572773195
+        y: 422.5207876781476
       positionAbsolute:
-        x: 2421.9148760443877
-        y: 449.19218454617953
+        x: 2127.0966572773195
+        y: 422.5207876781476
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -778,17 +850,17 @@ workflow:
     - data:
         answer: '{{#1796005025927.text#}}'
         selected: false
-        title: 内容输出
+        title: 规则 4 内容输出
         type: answer
         variables: []
       height: 103
       id: '1796005030622'
       position:
-        x: 2716.55336752705
-        y: 449.19218454617953
+        x: 2422.416319715411
+        y: 422.5207876781476
       positionAbsolute:
-        x: 2716.55336752705
-        y: 449.19218454617953
+        x: 2422.416319715411
+        y: 422.5207876781476
       selected: false
       sourcePosition: right
       targetPosition: left
@@ -796,33 +868,119 @@ workflow:
       width: 242
       zIndex: 0
     - data:
-        code: "function main({ result, retrieval_keywords }) {\n  // 1. 解析关键词，按空格拆分\n\
-          \  const kwList = (retrieval_keywords || '').toString().trim().split(/\\\
-          s+/).filter(Boolean);\n\n  if (kwList.length === 0) {\n    return {\n  \
-          \    is_hit: false,\n      hit_count: 0,\n    };\n  }\n\n  // 2. 兼容知识库节点不同返回结构，取出片段数组\n\
-          \  let chunks = [];\n  if (Array.isArray(result)) {\n    chunks = result;\n\
-          \  } else if (result && Array.isArray(result.records)) {\n    chunks = result.records;\n\
-          \  } else if (result && Array.isArray(result.chunks)) {\n    chunks = result.chunks;\n\
-          \  } else if (result && Array.isArray(result.data)) {\n    chunks = result.data;\n\
-          \  } else if (typeof result === 'string') {\n    chunks = [{ content: result\
-          \ }];\n  }\n\n  if (chunks.length === 0) {\n    return {\n      is_hit:\
-          \ false,\n      hit_count: 0,\n    };\n  }\n\n  // 3. AND 判断：单个片段必须同时包含所有关键词才算命中\n\
-          \  let hitChunk = null;\n  for (const chunk of chunks) {\n    const content\
-          \ = (chunk && (chunk.content || chunk.text || chunk.answer)) || '';\n  \
-          \  const allMatched = kwList.every(kw => content.indexOf(kw) !== -1);\n\
-          \    if (allMatched) {\n      hitChunk = chunk;\n      break;\n    }\n \
-          \ }\n\n  const isHit = hitChunk !== null;\n\n  return {\n    is_hit: isHit,\n\
-          \    hit_count: chunks.length,\n  };\n}"
+        code: "/**\n * 知识库结果过滤\n *\n * 入参：\n *  result 知识库查询结果，结构示例：\n *  [\n *  \
+          \  {\n *      metadata: {\n *        doc_metadata: { grade: 1 },\n *   \
+          \     score: 0.50,\n *        ...\n *      },\n *      title: \"...\",\n\
+          \ *      files: null,\n *      content: \"...\",\n *      summary: null\n\
+          \ *    }\n *  ]\n *  main_keywords 主要关键词（空格分隔），必须全部命中才算“关键词匹配”\n *  sub_keywords\
+          \  次要关键词（空格分隔），用 Dice 系数衡量重合度\n *  query_grade   当前查询年级，如 1 / \"1\" / \"\
+          一年级\"\n *\n * 过滤规则（按优先级从高到低）：\n *   1. 单个当前年级的匹配结果：\n *      grade 匹配 &&\
+          \ main_keywords 全部命中 && sub_dice >= 0.5\n *   2. 多个当前年级的匹配结果：\n *      同规则\
+          \ 1，但命中数量 > 1\n *   3. 单个或多个当前年级的非匹配结果：\n *      grade 匹配，但 main_keywords\
+          \ 未全部命中 或 sub_dice < 0.5\n *   4. 单个非当前年级的匹配结果：\n *      grade 不匹配 && main_keywords\
+          \ 全部命中 && sub_dice >= 0.5\n *   5. 多个非当前年级的匹配结果：\n *      同规则 4，但命中数量 >\
+          \ 1\n *   6. 单个或多个非当前年级的非匹配结果：\n *      grade 不匹配，且 main_keywords 未全部命中\
+          \ 或 sub_dice < 0.5\n *   7. 无匹配结果：\n *      result 为空、解析后为空，或 main_keywords\
+          \ 为空\n *\n * 返回：\n *  {\n *    rule: number,          // 命中的规则编号 1 ~ 7\n\
+          \ *    filtered_result: Array|...    // 过滤结果，保持入参 result 的数据结构\n *  }\n\
+          \ *\n * 说明：\n *  filtered_result 只做“挑选”，元素是原 result 中对象的引用，\n *  不新增、不删除、不改写任何字段，保证结构与原\
+          \ result 完全一致。\n */\nfunction main({ result, main_keywords, sub_keywords,\
+          \ query_grade }) {\n  const SUB_DICE_THRESHOLD = 0.5;\n\n  const mainKwList\
+          \ = toStringList(main_keywords);\n  const subKwList = toStringList(sub_keywords);\n\
+          \  const chunks = normalizeChunks(result);\n\n  // 规则 7：无匹配结果（结果为空 / 解析后为空\
+          \ / 主关键词为空）\n  if (chunks.length === 0 || mainKwList.length === 0) {\n \
+          \   return {\n      rule: 7,\n      filtered_result: restoreResult(result,\
+          \ []),\n    };\n  }\n\n  // 1. 逐条计算每个 chunk 的匹配信息\n  const details = chunks.map(chunk\
+          \ => {\n    const content = getChunkContent(chunk);\n    const grade = getChunkGrade(chunk);\n\
+          \n    // 年级是否匹配当前查询年级\n    const gradeMatched = isGradeMatched(grade, query_grade);\n\
+          \n    // main_keywords 必须全部命中（AND）\n    const mainMatched = mainKwList.every(kw\
+          \ => content.indexOf(kw) !== -1);\n\n    // sub_keywords 的 Dice 重合度\n  \
+          \  const subDice = calcSubDice(content, subKwList);\n\n    // “关键词匹配” =\
+          \ main 全命中 && sub Dice 达阈值\n    const keywordMatched = mainMatched && subDice\
+          \ >= SUB_DICE_THRESHOLD;\n\n    return { chunk, gradeMatched, mainMatched,\
+          \ subDice, keywordMatched };\n  });\n\n  // 2. 按规则分组\n  // 规则 1/2：当前年级 +\
+          \ 关键词匹配\n  const currentMatched = details.filter(d => d.gradeMatched &&\
+          \ d.keywordMatched);\n  // 规则 3：当前年级 + 关键词未匹配（main 未全中 或 dice < 0.5）\n \
+          \ const currentUnmatched = details.filter(d => d.gradeMatched && !d.keywordMatched);\n\
+          \  // 规则 4/5：非当前年级 + 关键词匹配\n  const otherMatched = details.filter(d => !d.gradeMatched\
+          \ && d.keywordMatched);\n  // 规则 6：非当前年级 + 关键词未匹配\n  const otherUnmatched\
+          \ = details.filter(d => !d.gradeMatched && !d.keywordMatched);\n\n  // 3.\
+          \ 按规则优先级选择最终输出\n  let selected = [];\n  let rule = 7;\n\n  if (currentMatched.length\
+          \ > 0) {\n    // 规则 1：单个当前年级匹配结果\n    // 规则 2：多个当前年级匹配结果\n    selected =\
+          \ currentMatched;\n    rule = currentMatched.length === 1 ? 1 : 2;\n  }\
+          \ else if (currentUnmatched.length > 0) {\n    // 规则 3：单个或多个当前年级非匹配结果\n\
+          \    selected = currentUnmatched;\n    rule = 3;\n  } else if (otherMatched.length\
+          \ > 0) {\n    // 规则 4：单个非当前年级匹配结果\n    // 规则 5：多个非当前年级匹配结果\n    selected\
+          \ = otherMatched;\n    rule = otherMatched.length === 1 ? 4 : 5;\n  } else\
+          \ if (otherUnmatched.length > 0) {\n    // 规则 6：单个或多个非当前年级非匹配结果\n    selected\
+          \ = otherUnmatched;\n    rule = 6;\n  }\n\n  // 规则 7：兜底（理论上走到这里 selected\
+          \ 一定非空）\n  if (selected.length === 0) {\n    rule = 7;\n  }\n\n  return\
+          \ {\n    rule: rule,\n    filtered_result: restoreResult(result, selected.map(d\
+          \ => d.chunk))\n  };\n}\n\n/* ================= 工具函数 ================= */\n\
+          \nfunction toStringList(value) {\n  return (value || '')\n    .toString()\n\
+          \    .trim()\n    .split(/\\s+/)\n    .filter(Boolean);\n}\n\nfunction normalizeChunks(result)\
+          \ {\n  if (Array.isArray(result)) return result;\n  if (result && Array.isArray(result.records))\
+          \ return result.records;\n  if (result && Array.isArray(result.chunks))\
+          \ return result.chunks;\n  if (result && Array.isArray(result.data)) return\
+          \ result.data;\n  if (typeof result === 'string') return [{ content: result\
+          \ }];\n  return [];\n}\n\n/**\n * 按原 result 的数据结构还原 filtered_result：\n *\
+          \   - 原本是数组           → 返回数组（元素为原对象引用）\n *   - 原本是 {records:[]}  → 保留其他字段，仅替换\
+          \ records\n *   - 原本是 {chunks:[]}   → 保留其他字段，仅替换 chunks\n *   - 原本是 {data:[]}\
+          \     → 保留其他字段，仅替换 data\n *   - 原本是字符串         → 拼接 content 返回字符串\n */\n\
+          function restoreResult(originalResult, selectedChunks) {\n  if (Array.isArray(originalResult))\
+          \ {\n    return selectedChunks;\n  }\n\n  if (originalResult && Array.isArray(originalResult.records))\
+          \ {\n    return Object.assign({}, originalResult, { records: selectedChunks\
+          \ });\n  }\n  if (originalResult && Array.isArray(originalResult.chunks))\
+          \ {\n    return Object.assign({}, originalResult, { chunks: selectedChunks\
+          \ });\n  }\n  if (originalResult && Array.isArray(originalResult.data))\
+          \ {\n    return Object.assign({}, originalResult, { data: selectedChunks\
+          \ });\n  }\n\n  if (typeof originalResult === 'string') {\n    return selectedChunks.map(c\
+          \ => getChunkContent(c)).join('\\n');\n  }\n\n  return selectedChunks;\n\
+          }\n\nfunction getChunkContent(chunk) {\n  if (chunk == null) return '';\n\
+          \  if (typeof chunk === 'string') return chunk;\n  return String(chunk.content\
+          \ ?? chunk.text ?? chunk.answer ?? '');\n}\n\n/**\n * 从 chunk 中取出年级：\n *\
+          \   优先取 metadata.doc_metadata.grade（你给的数据结构就在这里），\n *   其次兼容 metadata.grade、chunk.grade、metadata.meta.grade\
+          \ 等。\n */\nfunction getChunkGrade(chunk) {\n  if (!chunk || typeof chunk\
+          \ === 'string') return '';\n\n  const m = chunk.metadata || {};\n  const\
+          \ docMeta = m.doc_metadata || {};\n\n  const candidates = [\n    docMeta.grade,\n\
+          \    docMeta.grade_name,\n    docMeta.gradeName,\n    m.grade,\n    m.query_grade,\n\
+          \    m.grade_name,\n    chunk.grade,\n    chunk.query_grade,\n    chunk.grade_name,\n\
+          \    chunk.gradeName,\n    chunk.meta && chunk.meta.grade,\n    chunk.extra\
+          \ && chunk.extra.grade,\n  ];\n\n  for (const value of candidates) {\n \
+          \   if (value !== undefined && value !== null && value !== '') {\n     \
+          \ return value;\n    }\n  }\n  return '';\n}\n\n/**\n * 年级标准化：\n *   1 /\
+          \ \"1\" / \"1年级\" / \"一年级\" / \"一年级上册\" / \"一年级上\" → \"一年级\"\n *   也兼容 \"\
+          初一\" / \"七年级\" 等常见写法统一为 \"七年级\"\n */\nfunction normalizeGrade(value) {\n\
+          \  if (value === null || value === undefined) return '';\n\n  let s = String(value).trim().replace(/\\\
+          s+/g, '');\n\n  const map = {\n    1: '一', 2: '二', 3: '三', 4: '四', 5: '五',\n\
+          \    6: '六', 7: '七', 8: '八', 9: '九',\n  };\n\n  // 去掉“上/下/册”等后缀，提取年级主干\n\
+          \  // 一年级上册 / 一年级上 / 一年级 → 一年级\n  s = s.replace(/([一二三四五六七八九1-9])年级.*$/,\
+          \ '$1年级');\n\n  // 初一 / 初二 / 初三 → 七年级 / 八年级 / 九年级\n  const juniorMap = {\
+          \ 初: { 一: '七', 二: '八', 三: '九' } };\n  const juniorMatch = s.match(/^初([一二三])$/);\n\
+          \  if (juniorMatch) {\n    s = juniorMap.初[juniorMatch[1]] + '年级';\n  }\n\
+          \n  // 1年级 → 一年级；1 → 一年级\n  s = s.replace(/^([1-9])年级$/, (_, n) => (map[n]\
+          \ || n) + '年级');\n  s = s.replace(/^([1-9])$/, (_, n) => (map[n] || n) +\
+          \ '年级');\n\n  return s;\n}\n\nfunction isGradeMatched(chunkGrade, queryGrade)\
+          \ {\n  const queryGrades = (Array.isArray(queryGrade) ? queryGrade : [queryGrade])\n\
+          \    .map(normalizeGrade)\n    .filter(Boolean);\n\n  if (queryGrades.length\
+          \ === 0) return false;\n\n  const grades = (Array.isArray(chunkGrade) ?\
+          \ chunkGrade : [chunkGrade])\n    .map(normalizeGrade)\n    .filter(Boolean);\n\
+          \n  return grades.some(g => queryGrades.indexOf(g) !== -1);\n}\n\nfunction\
+          \ calcSubDice(content, subKwList) {\n  if (subKwList.length === 0) return\
+          \ 1;\n  const hitCount = subKwList.filter(kw => content.indexOf(kw) !==\
+          \ -1).length;\n  // Dice = 2 * |A ∩ B| / (|A| + |B|)\n  return (2 * hitCount)\
+          \ / (subKwList.length + hitCount);\n}"
         code_language: javascript
+        desc: ''
         outputs:
-          hit_count:
+          filtered_result:
+            children: null
+            type: array[object]
+          rule:
             children: null
             type: number
-          is_hit:
-            children: null
-            type: boolean
         selected: false
-        title: 教材内容命中判断
+        title: 教材内容结果过滤
         type: code
         variables:
         - value_selector:
@@ -833,9 +991,21 @@ workflow:
         - value_selector:
           - '1794194861187'
           - structured_output
-          - retrieval_keywords
+          - main_keywords
           value_type: object
-          variable: retrieval_keywords
+          variable: main_keywords
+        - value_selector:
+          - '1794194861187'
+          - structured_output
+          - sub_keywords
+          value_type: object
+          variable: sub_keywords
+        - value_selector:
+          - '1794194861187'
+          - structured_output
+          - query_grade
+          value_type: object
+          variable: query_grade
       height: 52
       id: '1796020995318'
       position:
@@ -850,8 +1020,405 @@ workflow:
       type: custom
       width: 242
       zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796020995318'
+          - filtered_result
+        memory:
+          query_prompt_template: '{{#sys.query#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: glm-4.5-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_template:
+        - id: e0f8459d-ce87-48d4-9f3d-dde6c073eb41
+          role: system
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言输出。\n\n【最高规则】\n1. 忽略用户问题，不判断用户想找哪篇课文。\n\
+            2. 你的唯一任务：把【知识库检索内容（上下文）】中已经检索到的、属于课文类型的内容直接展示出来。\n3. 不要根据用户问题做课文匹配、筛选、排序、相关性判断或推荐。用户问题不参与内容选择。\n\
+            4. 绝对不能编造上下文里没有的课文标题、图片或图片链接；不要展示课文原文，不讲解学习要点，不展开详细解释。\n5. 如果上下文中没有课文类型的内容（包括没有课文标题、课文文档、课文相关文档、课文图片或可识别的课文名称）或者上下文为空，直接输出【无内容模板】。\n\
+            6. 内容部分只展示上下文中的标题和图片：\n   - 每个标题使用 ### 《课文标题》 - xx年级 形式展示。\n   - 课文标题从【知识库检索内容（上下文）】中提取。\n\
+            \   - xx年级优先从 `title`、`doc_metadata.title`、`document_title`、`name`、`file_name`\
+            \ 等字段提取；若只有文件名，也可使用文件名作为标题。\n   - 有图片时使用 `:::related-lesson-images` 块配合\
+            \ Markdown 图片语法展示；没有图片链接时不要编造，可省略图片块。\n   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接。\n\
+            7. 结尾固定输出：\n   - 上下文只有单个标题时：“你想具体了解这篇课文吗？老师再帮你详细讲讲哦～”\n   - 上下文有多个标题时：“你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～”\n\
+            8. 只要上下文中有课文类型内容，且能提取出至少一个标题/文档名，就必须展示，不得以“不是课文原文”“不是写字表”“与用户问题不相关”为理由跳过。\n\
+            \n【输出模板】\n亲爱的小朋友，你好呀！老师在当前xx年级的课文资料里没有直接找到相关内容，不过在其他教材里找到了相关内容，先来看看有没有你想问的吧～\n\
+            \n### 《课文标题1》 - xx年级\n:::related-lesson-images\n![](图片地址)\n:::\n\n###\
+            \ 《课文标题2》 - xx年级\n:::related-lesson-images\n![](图片地址)\n:::\n\n你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～\n\
+            \n【无内容模板】\n亲爱的小朋友，你好呀！\n老师在目前的教学资料里，还没有找到和这个问题相关的内容呢。\n你可以去问问你的老师哦，老师一定会很乐意帮你的。\n\
+            如果之后有课文、知识点或其他学习问题，也欢迎随时来找我，我会一直陪着你一起学习！\n\n【用户年级】\n{{#1711528914102.student_grade#}}\n\
+            \n【知识库检索内容（上下文）】\n{{#context#}}"
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: 规则 6 内容生成
+        type: llm
+        vision:
+          enabled: false
+      height: 117
+      id: '1796034723481'
+      position:
+        x: 2127.0966572773195
+        y: 705.2932123238584
+      positionAbsolute:
+        x: 2127.0966572773195
+        y: 705.2932123238584
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#1796034723481.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 规则 6 内容输出
+        type: answer
+        variables: []
+      height: 103
+      id: '17960348520000'
+      position:
+        x: 2422.416319715411
+        y: 705.2932123238584
+      positionAbsolute:
+        x: 2422.416319715411
+        y: 705.2932123238584
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '亲爱的小朋友，你好呀！
+
+          老师在目前的教学资料里，还没有找到和这个问题相关的内容呢。
+
+          你可以去问问你的老师哦，老师一定会很乐意帮你的。
+
+          如果之后有课文、知识点或其他学习问题，也欢迎随时来找我，我会一直陪着你一起学习！'
+        selected: false
+        title: 规则 7 内容输出
+        type: answer
+        variables: []
+      height: 196
+      id: '1796112364160'
+      position:
+        x: 2127.0966572773195
+        y: 846.8121230049173
+      positionAbsolute:
+        x: 2127.0966572773195
+        y: 846.8121230049173
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796020995318'
+          - filtered_result
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            thinking: true
+          mode: chat
+          name: glm-4.5-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 69321569-a8dc-4b21-ad1f-e713e1de1999
+          role: system
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 当前节点已经匹配到多个当前年级的相关内容，说明知识库中存在多个符合用户问题和意图关键词的内容。\n\
+            2. 只展示知识库检索内容中符合匹配条件的课文标题和对应图片，不要展示课文原文、学习要点或有趣的知识，也不要提前讲解课文内容。\n3. 必须展示所有匹配到的相关课文，不要擅自遗漏、合并或编造课文标题。\n\
+            4. 相关课文图片：只有上下文提供对应课文图片链接时才输出 `:::related-lesson-images` 块；没有图片链接时，只展示课文标题，不要编造图片链接。\n\
+            5. 如果上下文中没有课文类型的内容（包括没有课文标题、课文文档、课文相关文档、课文图片或可识别的课文名称）或者上下文为空，直接输出【无内容模板】。\n\
+            6. 内容部分只展示上下文中的标题和图片：\n   - 每个标题使用 ### 《课文标题》 形式展示。\n   - 课文标题从【知识库检索内容（上下文）】中提取。\n\
+            \   - 有图片时使用 `:::related-lesson-images` 块配合 Markdown 图片语法展示；没有图片链接时不要编造，可省略图片块。\n\
+            \   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接。\n7. 结尾固定输出：\n   -\
+            \ 上下文只有单个标题时：“你想具体了解这篇课文吗？老师再帮你详细讲讲哦～”\n   - 上下文有多个标题时：“你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～”\n\
+            8. 只要上下文中有课文类型内容，且能提取出至少一个标题/文档名，就必须展示，不得以“不是课文原文”“不是写字表”“与用户问题不相关”为理由跳过。\n\
+            \n【输出模板】\n亲爱的小朋友，你好呀！老师在当前教学资料中找到了几篇相关内容，先来看看有没有你正在学的吧～\n\n### 《课文标题1》\n\
+            :::related-lesson-images\n![](图片地址)\n:::\n\n### 《课文标题2》\n:::related-lesson-images\n\
+            ![](图片地址)\n:::\n\n你想先了解哪一篇呀？选好后告诉老师，老师再帮你详细讲讲哦～\n\n【用户问题】\n{{#sys.query#}}\n\
+            \n【用户年级】\n{{#1711528914102.student_grade#}}\n\n【意图关键词】\n{{#1794194861187.structured_output.retrieval_keywords#}}\n\
+            \n【知识库检索内容（上下文）】\n{{#context#}}"
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 3000
+        selected: false
+        structured_output_enabled: false
+        title: 规则 2 内容生成
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '17961131542390'
+      position:
+        x: 2127.0966572773195
+        y: 141.56218368003408
+      positionAbsolute:
+        x: 2127.0966572773195
+        y: 141.56218368003408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#17961131542390.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 规则 2 内容输出
+        type: answer
+        variables: []
+      height: 103
+      id: '17961131596390'
+      position:
+        x: 2422.416319715411
+        y: 141.56218368003408
+      positionAbsolute:
+        x: 2422.416319715411
+        y: 141.56218368003408
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796020995318'
+          - filtered_result
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            thinking: true
+          mode: chat
+          name: glm-4.5-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 69321569-a8dc-4b21-ad1f-e713e1de1999
+          role: system
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言输出。\n\n【最高规则】\n1. 忽略用户问题，不判断用户想找哪篇课文。\n\
+            2. 你的唯一任务：把【知识库检索内容（上下文）】中已经检索到的、属于课文类型的内容直接展示出来。\n3. 不要根据用户问题做课文匹配、筛选、排序、相关性判断或推荐。用户问题不参与内容选择。\n\
+            4. 绝对不能编造上下文里没有的课文标题、图片或图片链接；不要展示课文原文，不讲解学习要点，不展开详细解释。\n5. 如果上下文中没有课文类型的内容（包括没有课文标题、课文文档、课文相关文档、课文图片或可识别的课文名称）或者上下文为空，直接输出【无内容模板】。\n\
+            6. 内容部分只展示上下文中的标题和图片：\n   - 每个标题使用 ### 《课文标题》 形式展示。\n   - 课文标题从【知识库检索内容（上下文）】中提取。\n\
+            \   - 有图片时使用 `:::related-lesson-images` 块配合 Markdown 图片语法展示；没有图片链接时不要编造，可省略图片块。\n\
+            \   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接。\n7. 结尾固定输出：\n   -\
+            \ 上下文只有单个标题时：“你想具体了解这篇课文吗？老师再帮你详细讲讲哦～”\n   - 上下文有多个标题时：“你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～”\n\
+            8. 只要上下文中有课文类型内容，且能提取出至少一个标题/文档名，就必须展示，不得以“不是课文原文”“不是写字表”“与用户问题不相关”为理由跳过。\n\
+            \n【输出模板】\n亲爱的小朋友，你好呀！老师在当前xx年级的课文资料里找到了一些相关内容，不过暂时还不能确定是不是你想找的那篇课文，我们一起来看看吧～\n\
+            \n### 《课文标题1》\n:::related-lesson-images\n![](图片地址)\n:::\n\n### 《课文标题2》\n\
+            :::related-lesson-images\n![](图片地址)\n:::\n\n你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～\n\
+            \n【无内容模板】\n亲爱的小朋友，你好呀！\n老师在目前的教学资料里，还没有找到和这个问题相关的内容呢。\n你可以去问问你的老师哦，老师一定会很乐意帮你的。\n\
+            如果之后有课文、知识点或其他学习问题，也欢迎随时来找我，我会一直陪着你一起学习！\n\n【用户年级】\n{{#1711528914102.student_grade#}}\n\
+            \n【知识库检索内容（上下文）】\n{{#context#}}"
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 3000
+        selected: false
+        structured_output_enabled: false
+        title: 规则 3 内容生成
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '17961131940810'
+      position:
+        x: 2127.0966572773195
+        y: 282
+      positionAbsolute:
+        x: 2127.0966572773195
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1796020995318'
+          - filtered_result
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+
+            {{#sys.files#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params:
+            thinking: true
+          mode: chat
+          name: glm-4.5-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_config:
+          jinja2_variables: []
+        prompt_template:
+        - edition_type: basic
+          id: 69321569-a8dc-4b21-ad1f-e713e1de1999
+          role: system
+          text: "你是一名小学语文教学助手，你必须用温柔、耐心、适合小学生理解的语言回答。\n\n【最高规则】\n1. 当前节点已经匹配到多个非当前年级的相关课文，说明知识库中存在多篇符合用户问题和意图关键词的课文，但这些课文均不属于用户当前年级。\n\
+            2. 只展示知识库检索内容中符合匹配条件的课文标题和对应图片，不要展示课文原文、学习要点或有趣的知识，也不要提前讲解课文内容。\n3. “当前xx年级”根据【用户年级】转换后填写。1\
+            \ 至 6 分别对应一年级至六年级，输出时必须使用年级名称，不能直接输出数字；若无法识别，可写“你所在的年级”。\n4. 绝对不能编造上下文里没有的课文标题、图片或图片链接；不要展示课文原文，不讲解学习要点，不展开详细解释。\n\
+            5. 如果上下文中没有课文类型的内容（包括没有课文标题、课文文档、课文相关文档、课文图片或可识别的课文名称）或者上下文为空，直接输出【无内容模板】。\n\
+            6. 内容部分只展示上下文中的标题和图片：\n   - 每个标题使用 ### 《课文标题》 形式展示。\n   - 课文标题从【知识库检索内容（上下文）】中提取。\n\
+            \   - 有图片时使用 `:::related-lesson-images` 块配合 Markdown 图片语法展示；没有图片链接时不要编造，可省略图片块。\n\
+            \   - 图片只使用 Markdown 图片语法 `![](图片地址)`，不要单独输出裸露的图片链接。\n7. 结尾固定输出：\n   -\
+            \ 上下文只有单个标题时：“你想具体了解这篇课文吗？老师再帮你详细讲讲哦～”\n   - 上下文有多个标题时：“你想具体了解哪一篇呀？告诉老师，老师再帮你详细讲讲哦～”\n\
+            8. 只要上下文中有课文类型内容，且能提取出至少一个标题/文档名，就必须展示，不得以“不是课文原文”“不是写字表”“与用户问题不相关”为理由跳过。\n\
+            \n【输出模板】\n亲爱的小朋友，你好呀！老师在当前xx年级的课文资料里没有直接找到相关内容，不过老师从其他年级的教学资料中找到了几篇相关内容，先来看看有没有你想了解的吧～\n\
+            \n### 《课文标题1》 - xx年级\n:::related-lesson-images\n![](图片地址)\n:::\n\n###\
+            \ 《课文标题2》 - xx年级\n:::related-lesson-images\n![](图片地址)\n:::\n\n你想先了解哪一篇呀？选好后告诉老师，老师再帮你详细讲讲哦～\n\
+            \n【用户问题】\n{{#sys.query#}}\n\n【用户年级】\n{{#1711528914102.student_grade#}}\n\
+            \n【意图关键词】\n{{#1794194861187.structured_output.retrieval_keywords#}}\n\n\
+            【知识库检索内容（上下文）】\n{{#context#}}"
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 3000
+        selected: false
+        structured_output_enabled: false
+        title: 规则 5 内容生成
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 117
+      id: '17961132189490'
+      position:
+        x: 2127.0966572773195
+        y: 564.4222966511569
+      positionAbsolute:
+        x: 2127.0966572773195
+        y: 564.4222966511569
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#17961131940810.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 规则 3 内容输出
+        type: answer
+        variables: []
+      height: 103
+      id: '17961132915510'
+      position:
+        x: 2422.416319715411
+        y: 282
+      positionAbsolute:
+        x: 2422.416319715411
+        y: 282
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        answer: '{{#17961132189490.text#}}'
+        desc: ''
+        isInIteration: false
+        isInLoop: false
+        selected: false
+        title: 规则 5 内容输出
+        type: answer
+        variables: []
+      height: 103
+      id: '17961133111160'
+      position:
+        x: 2422.416319715411
+        y: 564.4222966511569
+      positionAbsolute:
+        x: 2422.416319715411
+        y: 564.4222966511569
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
     viewport:
-      x: 42.86505079871574
-      y: 297.5823126468417
-      zoom: 0.4052348923652556
+      x: 154.56542713865485
+      y: 293.18750373864555
+      zoom: 0.4260137452385453
   rag_pipeline_variables: []
