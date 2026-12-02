@@ -229,7 +229,7 @@ export default function ChatHistoryList({
     }
     return groups.map((group) => (
       <Fragment key={group.key}>
-        <li className="mt-4 first:mt-0 px-2 py-1 text-xs font-medium text-gray-500">
+        <li className="sticky top-0 z-10 mt-4 first:mt-0 bg-gray-50 px-2 py-1 text-xs font-medium text-gray-500">
           {group.label}
         </li>
         {group.items.map((item) => {
