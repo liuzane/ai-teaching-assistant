@@ -1,0 +1,184 @@
+package com.liuzane.aiteachingassistant.service.impl;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Function;
+
+import com.liuzane.aiteachingassistant.model.dto.response.TextToAudioResponse;
+import com.liuzane.aiteachingassistant.service.DifyAudioService;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.core.io.Resource;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
+import org.springframework.http.client.MultipartBodyBuilder;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.reactive.function.BodyInserters;
+import org.springframework.web.reactive.function.client.ClientResponse;
+import org.springframework.web.reactive.function.client.WebClient;
+
+import lombok.extern.slf4j.Slf4j;
+import reactor.core.publisher.Mono;
+import tools.jackson.databind.ObjectMapper;
+
+@Slf4j
+@Service
+public class DifyAudioServiceImpl implements DifyAudioService {
+
+  /** 音频体积较大（转写上限 1 GB），放宽 WebClient 的内存缓冲上限 */
+  private static final int MAX_IN_MEMORY_SIZE = 1024 * 1024 * 1024;
+
+  @Value("${dify.api.url}")
+  private String difyApiUrl;
+
+  @Value("${dify.api.key}")
+  private String apiKey;
+
+  private final WebClient webClient = WebClient.builder()
+      .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(MAX_IN_MEMORY_SIZE))
+      .build();
+
+  private final ObjectMapper objectMapper = new ObjectMapper();
+
+  @Override
+  public Mono<TextToAudioResponse> textToAudio(String text, String voice, String userId) {
+    if (text == null || text.isBlank()) {
+      return Mono.error(new RuntimeException("合成文本不能为空"));
+    }
+
+    Map<String, Object> body = new HashMap<>();
+    body.put("text", text);
+    body.put("streaming", true);
+    if (voice != null && !voice.isBlank()) {
+      body.put("voice", voice);
+    }
+    if (userId != null && !userId.isBlank()) {
+      body.put("user", userId);
+    }
+
+    return webClient.post()
+        .uri(difyApiUrl + "/text-to-audio")
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+        .contentType(MediaType.APPLICATION_JSON)
+        .bodyValue(body)
+        .exchangeToMono(response -> {
+          HttpStatusCode status = response.statusCode();
+          if (!status.is2xxSuccessful()) {
+            return response.bodyToMono(String.class)
+                .defaultIfEmpty("")
+                .flatMap(errBody -> {
+                  String snippet = errBody.length() > 200 ? errBody.substring(0, 200) + "..." : errBody;
+                  String msg = String.format("文字转语音失败: HTTP %d, 响应片段=%s", status.value(), snippet);
+                  log.error(msg);
+                  return Mono.error(new RuntimeException(msg));
+                });
+          }
+          MediaType contentType = response.headers().contentType()
+              .orElse(MediaType.parseMediaType("audio/mpeg"));
+          return response.bodyToMono(byte[].class)
+              .map(bytes -> {
+                TextToAudioResponse audioResponse = new TextToAudioResponse();
+                audioResponse.setAudio(bytes);
+                audioResponse.setContentType(contentType.toString());
+                return audioResponse;
+              });
+        });
+  }
+
+  @Override
+  public Mono<String> audioToText(MultipartFile file, String userId) {
+    if (file == null || file.isEmpty()) {
+      return Mono.error(new RuntimeException("请上传音频文件"));
+    }
+
+    byte[] content;
+    try {
+      content = file.getBytes();
+    } catch (IOException e) {
+      return Mono.error(new RuntimeException("读取上传音频失败: " + e.getMessage(), e));
+    }
+
+    MultipartBodyBuilder builder = new MultipartBodyBuilder();
+    builder.part("file", toResource(content, file.getOriginalFilename()))
+        .contentType(resolveContentType(file.getContentType()));
+    if (userId != null && !userId.isBlank()) {
+      builder.part("user", userId);
+    }
+
+    return webClient.post()
+        .uri(difyApiUrl + "/audio-to-text")
+        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+        .contentType(MediaType.MULTIPART_FORM_DATA)
+        .body(BodyInserters.fromMultipartData(builder.build()))
+        .exchangeToMono(response -> handleResponse(response,
+            respBody -> objectMapper.readTree(respBody).path("text").asText(), "语音转文字"));
+  }
+
+  /**
+   * 将上传的字节包装为带文件名的 Resource，供 multipart 请求使用
+   *
+   * @param content  音频内容
+   * @param filename 原始文件名
+   * @return 带文件名的 Resource
+   */
+  private Resource toResource(byte[] content, String filename) {
+    String name = filename == null || filename.isBlank() ? "audio" : filename;
+    return new ByteArrayResource(content) {
+      @Override
+      public String getFilename() {
+        return name;
+      }
+    };
+  }
+
+  /**
+   * 解析上传文件的 MIME 类型，缺失或非法时回退为 application/octet-stream
+   *
+   * @param contentType 上传文件声明的类型
+   * @return 合法的 MediaType
+   */
+  private MediaType resolveContentType(String contentType) {
+    if (contentType == null || contentType.isBlank()) {
+      return MediaType.APPLICATION_OCTET_STREAM;
+    }
+    try {
+      return MediaType.parseMediaType(contentType);
+    } catch (Exception e) {
+      return MediaType.APPLICATION_OCTET_STREAM;
+    }
+  }
+
+  /**
+   * 统一处理 WebClient 响应：非 2xx 抛出带响应片段的异常；2xx 时调用解析函数。
+   *
+   * @param response  WebClient 响应
+   * @param parser    JSON 解析函数
+   * @param operation 操作描述（用于日志）
+   * @return 解析结果
+   */
+  private <T> Mono<T> handleResponse(ClientResponse response, Function<String, T> parser, String operation) {
+    HttpStatusCode status = response.statusCode();
+    return response.bodyToMono(String.class)
+        .flatMap(body -> {
+          if (!status.is2xxSuccessful()) {
+            String snippet = body.length() > 200 ? body.substring(0, 200) + "..." : body;
+            String msg = String.format("%s 失败: HTTP %d, 响应片段=%s", operation, status.value(), snippet);
+            log.error(msg);
+            return Mono.error(new RuntimeException(msg));
+          }
+          try {
+            return Mono.just(parser.apply(body));
+          } catch (Exception e) {
+            String snippet = body.length() > 200 ? body.substring(0, 200) + "..." : body;
+            String msg = String.format("%s 响应解析失败: %s, HTTP %d, 响应片段=%s", operation, e.getMessage(),
+                status.value(), snippet);
+            log.error(msg, e);
+            return Mono.error(new RuntimeException(msg, e));
+          }
+        });
+  }
+}

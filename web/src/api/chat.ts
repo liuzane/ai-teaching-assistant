@@ -232,3 +232,34 @@ export function stopChatMessage(conversationId: string) {
     params: { conversationId },
   })
 }
+
+/**
+ * 文字转语音（对应后端 POST /dify/text-to-audio）。
+ * 接口直接返回音频二进制，axios 拦截器会按统一 Result 结构解析，因此这里使用 fetch。
+ * @param text 要合成的文本
+ * @param voice 音色，不传则使用 Dify 应用配置的默认音色
+ * @returns 音频 Blob 的 Object URL，使用完毕后需调用 URL.revokeObjectURL 释放
+ */
+export async function textToAudio(text: string, voice?: string): Promise<string> {
+  const baseURL: string = import.meta.env.VITE_API_BASE_URL ?? '/api'
+  const token = getStorage(ACCESS_TOKEN_KEY)
+
+  const response = await fetch(`${baseURL}/dify/text-to-audio`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...(typeof token === 'string' && token
+        ? { Authorization: `Bearer ${token}` }
+        : {}),
+    },
+    body: JSON.stringify({ text, ...(voice ? { voice } : {}) }),
+    signal: AbortSignal.timeout(5 * 60 * 1000),
+  })
+
+  if (!response.ok) {
+    throw new Error(`语音合成失败（HTTP ${response.status}）`)
+  }
+
+  const blob = await response.blob()
+  return URL.createObjectURL(blob)
+}
