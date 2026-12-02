@@ -10,8 +10,6 @@ interface ChatHeaderProps {
   onToggleSidebar?: () => void
   /** 点击新建对话 */
   onCreate?: () => void
-  /** 加载消息或用户信息未就绪时禁止新建 */
-  createDisabled?: boolean
 }
 
 /**
@@ -26,7 +24,6 @@ export default function ChatHeader({
   conversationName,
   onToggleSidebar,
   onCreate,
-  createDisabled = false,
 }: ChatHeaderProps) {
   return (
     <header className="flex items-center justify-between gap-3 h-14 px-2 lg:px-8">
@@ -49,7 +46,6 @@ export default function ChatHeader({
       <button
         type="button"
         onClick={onCreate}
-        disabled={createDisabled}
         aria-label="新建对话"
         title="新建对话"
         className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-blue-600 transition-colors cursor-pointer hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50 lg:hidden"

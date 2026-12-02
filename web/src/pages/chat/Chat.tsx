@@ -26,6 +26,8 @@ import type { ConversationListItem } from '@/api/conversation'
 const TYPING_INTERVAL = 24
 /** 待显示文本超过该长度时加速追字，避免流快于打字造成积压 */
 const FAST_THRESHOLD = 50
+/** 会话列表每页最多加载条数 */
+const CONVERSATION_PAGE_SIZE = 30
 
 let idSeed = 0
 /**
@@ -55,10 +57,16 @@ export default function Chat() {
   const [conversationList, setConversationList] = useState<ConversationListItem[]>([])
   const [conversationLoading, setConversationLoading] = useState(true)
   const [conversationFailed, setConversationFailed] = useState(false)
+  /** 会话列表是否还有下一页 */
+  const [conversationHasMore, setConversationHasMore] = useState(false)
+  /** 是否正在加载下一页会话 */
+  const [conversationLoadingMore, setConversationLoadingMore] = useState(false)
   /** 小屏（<1024px）下历史会话抽屉是否展开 */
   const [sidebarOpen, setSidebarOpen] = useState(false)
   /** 会话列表请求序号，用于丢弃过期响应 */
   const conversationListRequestIdRef = useRef(0)
+  /** 加载更多请求互斥标记，避免滚动重复触发 */
+  const conversationLoadingMoreRef = useRef(false)
 
   /** 激活会话 ID 直接从路由参数派生，无需额外 state 同步 */
   const activeHistoryId = routeConversationId ?? null
@@ -86,19 +94,55 @@ export default function Chat() {
     conversationListRequestIdRef.current = requestId
 
     try {
-      const { data, success } = await getConversations({ limit: 50 })
+      const { data, success } = await getConversations({ limit: CONVERSATION_PAGE_SIZE })
       if (requestId !== conversationListRequestIdRef.current) return []
       setConversationLoading(false)
       const list = success ? data.data ?? [] : []
       setConversationList(list)
+      setConversationHasMore(success ? Boolean(data.hasMore) : false)
       setConversationFailed(!success)
       return list
     } catch {
       if (requestId !== conversationListRequestIdRef.current) return []
       setConversationLoading(false)
       setConversationList([])
+      setConversationHasMore(false)
       setConversationFailed(true)
       return []
+    }
+  }
+
+  /**
+   * 滚动到底部时加载下一页会话，按 lastId 游标追加
+   * @returns {Promise<void>} 请求结束后解析；无下一页或正在加载时直接跳过
+   */
+  const loadMoreConversations = async () => {
+    if (conversationLoadingMoreRef.current || !conversationHasMore) return
+    const last = conversationList[conversationList.length - 1]
+    if (!last) return
+
+    const requestId = conversationListRequestIdRef.current
+    conversationLoadingMoreRef.current = true
+    setConversationLoadingMore(true)
+    try {
+      const { data, success } = await getConversations({
+        lastId: last.id,
+        limit: CONVERSATION_PAGE_SIZE,
+      })
+      // 期间触发过刷新，丢弃本次分页结果
+      if (requestId !== conversationListRequestIdRef.current) return
+      if (!success) return
+      const next = data.data ?? []
+      setConversationList((prev) => {
+        const existing = new Set(prev.map((item) => item.id))
+        return [...prev, ...next.filter((item) => !existing.has(item.id))]
+      })
+      setConversationHasMore(Boolean(data.hasMore))
+    } catch {
+      // 加载更多失败时保留现有列表，滚动可重试
+    } finally {
+      conversationLoadingMoreRef.current = false
+      setConversationLoadingMore(false)
     }
   }
 
@@ -535,7 +579,9 @@ export default function Chat() {
           onDelete={handleDeleteConversation}
           actionsDisabled={messagesLoading}
           onCreate={handleCreateConversation}
-          createDisabled={messagesLoading || !userInfo.id}
+          hasMore={conversationHasMore}
+          loadingMore={conversationLoadingMore}
+          onLoadMore={() => void loadMoreConversations()}
           open={sidebarOpen}
           onClose={() => setSidebarOpen(false)}
           username={userInfo?.username}
@@ -547,7 +593,6 @@ export default function Chat() {
             conversationName={currentConversation?.name}
             onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
             onCreate={handleCreateConversation}
-            createDisabled={messagesLoading || !userInfo.id}
           />
 
           {messagesLoading || messages.length > 0 ? (

@@ -1,4 +1,11 @@
-import { Fragment, useMemo, useRef, useState, type FormEvent } from 'react'
+import {
+  Fragment,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type UIEvent,
+} from 'react'
 import type { ConversationListItem } from '@/api/conversation'
 import { useChatContext } from './chatContext'
 import UserSettings from './UserSettings'
@@ -23,8 +30,12 @@ interface ChatHistoryListProps {
   actionsDisabled?: boolean
   /** 点击新建对话 */
   onCreate: () => void
-  /** 加载消息或用户信息未就绪时禁止新建 */
-  createDisabled?: boolean
+  /** 是否还有更多会话可加载 */
+  hasMore?: boolean
+  /** 是否正在加载下一页 */
+  loadingMore?: boolean
+  /** 滚动到底部时加载更多 */
+  onLoadMore?: () => void
   /** 小屏（<1024px）抽屉是否展开 */
   open?: boolean
   /** 关闭小屏抽屉 */
@@ -81,7 +92,6 @@ function formatUpdatedAt(timestamp?: number) {
  * @param {(item: ConversationListItem) => void} props.onSelect 点击历史对话的回调
  * @param {number} [props.reloadToken] 变化时重新拉取列表（新建会话后由父组件递增）
  * @param {() => void} props.onCreate 点击新建对话的回调
- * @param {boolean} [props.createDisabled] 加载消息或用户信息未就绪时禁止新建
  * @returns {JSX.Element} 侧边栏渲染结果
  */
 export default function ChatHistoryList({
@@ -94,7 +104,9 @@ export default function ChatHistoryList({
   onDelete,
   actionsDisabled = false,
   onCreate,
-  createDisabled = false,
+  hasMore = false,
+  loadingMore = false,
+  onLoadMore,
   open = false,
   onClose,
   username,
@@ -191,6 +203,13 @@ export default function ChatHistoryList({
     } finally {
       setOperatingId(null)
     }
+  }
+
+  /** 滚动接近底部时加载下一页 */
+  const handleScroll = (event: UIEvent<HTMLUListElement>) => {
+    if (!onLoadMore || loadingMore || !hasMore) return
+    const el = event.currentTarget
+    if (el.scrollHeight - el.scrollTop - el.clientHeight <= 32) onLoadMore()
   }
 
   /**
@@ -324,7 +343,6 @@ export default function ChatHistoryList({
             <button
               type="button"
               onClick={onCreate}
-              disabled={createDisabled}
               className="hidden lg:flex items-center gap-1 rounded-md border border-blue-200 px-2 py-1 text-xs text-blue-600 transition-colors cursor-pointer hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span className="text-sm leading-none">＋</span>
@@ -345,7 +363,17 @@ export default function ChatHistoryList({
             {actionError}
           </p>
         )}
-        <ul className="flex-1 overflow-y-auto pl-2 pb-4 scroll-area">{renderItems()}</ul>
+        <ul
+          className="flex-1 overflow-y-auto overscroll-contain pl-2 pb-4 scroll-area"
+          onScroll={handleScroll}
+        >
+          {renderItems()}
+          {!loading && !failed && items.length > 0 && (
+            <li className="px-2 py-2 text-center text-xs text-gray-400">
+              {loadingMore ? '加载中…' : hasMore ? '上拉加载更多' : '没有更多了'}
+            </li>
+          )}
+        </ul>
         <div className="lg:hidden flex items-center border-t border-gray-200 p-2">
           <span className="text-sm text-gray-600 mx-auto">{username || '-'}</span>
           <UserSettings />
