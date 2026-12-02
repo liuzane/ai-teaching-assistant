@@ -18,6 +18,7 @@ import ChatHeader from './ChatHeader'
 import ChatHistoryList from './ChatHistoryList'
 import ChatMessageList, { type ChatMessage } from './ChatMessageList'
 import ChatSender from './ChatSender'
+import ChatWelcome from './ChatWelcome'
 import { ChatContext } from './chatContext'
 import type { ConversationListItem } from '@/api/conversation'
 
@@ -549,11 +550,15 @@ export default function Chat() {
             createDisabled={messagesLoading || !userInfo.id}
           />
 
-          <ChatMessageList
-            loading={messagesLoading}
-            messages={messages}
-            onEditUserMessage={handleEditUserMessage}
-          />
+          {messagesLoading || messages.length > 0 ? (
+            <ChatMessageList
+              loading={messagesLoading}
+              messages={messages}
+              onEditUserMessage={handleEditUserMessage}
+            />
+          ) : (
+            <ChatWelcome />
+          )}
 
           <ChatSender
             value={input}
