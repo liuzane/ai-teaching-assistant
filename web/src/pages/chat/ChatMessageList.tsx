@@ -13,8 +13,8 @@ export interface ChatMessage {
   role: 'user' | 'assistant'
   content: string
   status: 'streaming' | 'done' | 'error'
-  /** 生成阶段提示，如"正在检索知识库…""正在生成回答…" */
-  stage?: string
+  /** 生成阶段提示文本，如"正在检索知识库…""正在生成回答…" */
+  text?: string
   /** 知识库检索结果（后端 RETRIEVING_KNOWLEDGE_BASE 的 result） */
   sources?: string
 }
@@ -88,7 +88,7 @@ export default function ChatMessageList({
                       <>
                         {message.status === 'streaming' &&
                           !message.content &&
-                          message.stage && <span className="text-gray-400">{message.stage}</span>}
+                          message.text && <span className="text-shimmer text-gray-400">{message.text}</span>}
 
                         {message.content && (
                           <div className="markdown-body">

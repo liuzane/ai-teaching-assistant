@@ -14,6 +14,7 @@ import {
   renameConversation,
 } from '@/api/conversation'
 import type { RootState } from '@/store'
+import './Chat.css'
 import ChatHeader from './ChatHeader'
 import ChatHistoryList from './ChatHistoryList'
 import ChatMessageList, { type ChatMessage } from './ChatMessageList'
@@ -169,7 +170,7 @@ export default function Chat() {
    * @param {(msg: ChatMessage) => ChatMessage} patch 接收旧消息、返回新消息的更新函数
    * @returns {void} 无返回值；当前无进行中的助手消息时直接跳过
    */
-  const patchAssistant = (patch: (msg: ChatMessage) => ChatMessage) => {
+  const patchAssistantStatus = (patch: (msg: ChatMessage) => ChatMessage) => {
     const id = assistantIdRef.current
     if (!id) return
     setMessages((prev) => prev.map((m) => (m.id === id ? patch(m) : m)))
@@ -186,7 +187,7 @@ export default function Chat() {
       if (!pending) {
         // 流已结束且文本全部打完 -> 收尾
         if (streamEndedRef.current) {
-          patchAssistant((m) => ({ ...m, status: 'done', stage: undefined }))
+          patchAssistantStatus((m) => ({ ...m, status: 'done', text: undefined }))
           stopStream()
         }
         return
@@ -194,7 +195,7 @@ export default function Chat() {
       const take = pending.length > FAST_THRESHOLD ? Math.ceil(pending.length / 8) : 1
       const typed = pending.slice(0, take)
       pendingRef.current = pending.slice(take)
-      patchAssistant((m) => ({ ...m, content: m.content + typed }))
+      patchAssistantStatus((m) => ({ ...m, content: m.content + typed }))
     }, TYPING_INTERVAL)
   }
 
@@ -206,7 +207,7 @@ export default function Chat() {
    */
   const abortLocalStream = () => {
     abortRef.current?.()
-    patchAssistant((m) => ({ ...m, status: 'done', stage: undefined }))
+    patchAssistantStatus((m) => ({ ...m, status: 'done', text: undefined }))
     stopStream()
   }
 
@@ -311,10 +312,10 @@ export default function Chat() {
 
       if (isLatestRunning && latestMessage) {
         assistantIdRef.current = `${latestMessage.id}-assistant`
-        patchAssistant((message) => ({
+        patchAssistantStatus((message) => ({
           ...message,
           status: 'streaming',
-          stage: '内容生成中',
+          text: '内容生成中',
         }))
 
         const pollWorkflowRun = async (): Promise<void> => {
@@ -432,7 +433,7 @@ export default function Chat() {
       role: 'assistant',
       content: '',
       status: 'streaming',
-      stage: '正在思考…',
+      text: '正在思考…',
     }
     assistantIdRef.current = assistantMessage.id
     setMessages((prev) => [...prev, userMessage, assistantMessage])
@@ -463,22 +464,22 @@ export default function Chat() {
             
             // 意图识别阶段
             case ChatStreamEventType.RETRIEVING_MATERIALS:
-              patchAssistant((m) => ({ ...m, stage: '正在检索资料…' }))
+              patchAssistantStatus((m) => ({ ...m, text: '正在检索资料…' }))
               break
 
             // 知识库检索阶段（仅节点开始时触发，结束无事件）
             case ChatStreamEventType.RETRIEVING_KNOWLEDGE_BASE:
-              patchAssistant((m) => ({ ...m, stage: '正在检索知识库…' }))
+              patchAssistantStatus((m) => ({ ...m, text: '正在检索知识库…' }))
               break
 
             // LLM 节点开始产出
             case ChatStreamEventType.GENERATING_CONTENT_STARTED:
-              patchAssistant((m) => ({ ...m, stage: '正在生成内容…' }))
+              patchAssistantStatus((m) => ({ ...m, text: '正在生成内容…' }))
               break
 
             // LLM 节点结束：若未收到任何流式片段，用节点完整输出兜底
             case ChatStreamEventType.GENERATING_CONTENT_FINISHED:
-              patchAssistant((m) => ({ ...m, stage: undefined }))
+              patchAssistantStatus((m) => ({ ...m, text: undefined }))
               if (!receivedTextRef.current && event.text) {
                 pendingRef.current += event.text
                 receivedTextRef.current = true
@@ -496,7 +497,7 @@ export default function Chat() {
             // 工作流结束
             case ChatStreamEventType.WORKFLOW_FINISHED:
               streamEndedRef.current = true
-              patchAssistant((m) => ({ ...m, stage: undefined }))
+              patchAssistantStatus((m) => ({ ...m, text: undefined }))
               break
           }
         },
@@ -505,14 +506,14 @@ export default function Chat() {
             conversationIdRef.current = conversationId
           }
           streamEndedRef.current = true
-          patchAssistant((m) => ({ ...m, stage: undefined }))
+          patchAssistantStatus((m) => ({ ...m, text: undefined }))
         },
         onError: (error) => {
           pendingRef.current = ''
-          patchAssistant((m) => ({
+          patchAssistantStatus((m) => ({
             ...m,
             status: 'error',
-            stage: undefined,
+            text: undefined,
             content: m.content || `请求出错：${error.message}`,
           }))
           stopStream()
