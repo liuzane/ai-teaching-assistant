@@ -77,7 +77,7 @@ export default function ChatSender({
           onChange={(event) => onChange(event.target.value)}
           onKeyDown={handleKeyDown}
           rows={2}
-          placeholder="输入消息..."
+          placeholder="询问 AI 教学助手"
           className="max-h-40 w-full resize-none border-none bg-transparent px-2 py-1 text-sm leading-relaxed outline-none"
         />
         <div className="flex justify-end">
