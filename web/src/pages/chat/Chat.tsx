@@ -462,34 +462,22 @@ export default function Chat() {
               break
             
             // 意图识别阶段
-            case ChatStreamEventType.INTENT_RECOGNITION_STARTED:
-              patchAssistant((m) => ({ ...m, stage: '正在识别意图…' }))
+            case ChatStreamEventType.RETRIEVING_MATERIALS:
+              patchAssistant((m) => ({ ...m, stage: '正在检索资料…' }))
               break
 
-            case ChatStreamEventType.INTENT_RECOGNITION_FINISHED:
-              patchAssistant((m) => ({ ...m, stage: undefined }))
-              break
-
-            // 知识库检索阶段
-            case ChatStreamEventType.KNOWLEDGE_RETRIEVAL_STARTED:
+            // 知识库检索阶段（仅节点开始时触发，结束无事件）
+            case ChatStreamEventType.RETRIEVING_KNOWLEDGE_BASE:
               patchAssistant((m) => ({ ...m, stage: '正在检索知识库…' }))
               break
 
-            case ChatStreamEventType.KNOWLEDGE_RETRIEVAL_FINISHED:
-              patchAssistant((m) => ({
-                ...m,
-                stage: '正在整理回答…',
-                sources: event.result || m.sources,
-              }))
-              break
-
             // LLM 节点开始产出
-            case ChatStreamEventType.TEXT_STARTED:
-              patchAssistant((m) => ({ ...m, stage: '正在生成回答…' }))
+            case ChatStreamEventType.GENERATING_CONTENT_STARTED:
+              patchAssistant((m) => ({ ...m, stage: '正在生成内容…' }))
               break
 
             // LLM 节点结束：若未收到任何流式片段，用节点完整输出兜底
-            case ChatStreamEventType.TEXT_FINISHED:
+            case ChatStreamEventType.GENERATING_CONTENT_FINISHED:
               patchAssistant((m) => ({ ...m, stage: undefined }))
               if (!receivedTextRef.current && event.text) {
                 pendingRef.current += event.text

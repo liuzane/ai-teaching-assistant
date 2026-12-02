@@ -163,10 +163,10 @@ npm run dev
 | 事件类型 | 含义 |
 | --- | --- |
 | `WORKFLOW_STARTED` | 工作流开始，携带 `conversationId`、`messageId` |
-| `KNOWLEDGE_RETRIEVAL_STARTED` | 知识库检索开始 |
-| `KNOWLEDGE_RETRIEVAL_FINISHED` | 知识库检索完成，携带 `result`（前端作为引用展示） |
-| `TEXT_STARTED` | 大模型节点开始 |
-| `TEXT_FINISHED` | 大模型节点完成，携带该节点的完整 `text` |
+| `RETRIEVING_MATERIALS` | 检索资料中（意图识别阶段） |
+| `RETRIEVING_KNOWLEDGE_BASE` | 检索知识库中（仅知识库检索节点开始时触发，无结束事件） |
+| `GENERATING_CONTENT_STARTED` | 大模型节点开始 |
+| `GENERATING_CONTENT_FINISHED` | 大模型节点完成，携带该节点的完整 `text` |
 | `MESSAGE` | 回答文本增量 |
 | `WORKFLOW_FINISHED` | 工作流结束；`[DONE]` 也会映射为该事件 |
 | `HEARTBEAT` | 流空闲超过一分钟时推送，避免网关因长时间无数据而断流 |
@@ -180,7 +180,7 @@ Dify 应用建议按以下流程编排：
 1. 接收用户问题，并带入会话上下文。
 2. 通过知识库检索节点查询教材知识库（1–6 年级全学科）。
 3. 基于检索到的文本片段生成回答，并保留引用元信息。
-4. 流式返回结果；后端将检索结果作为 `KNOWLEDGE_RETRIEVAL_FINISHED` 下发，前端据此展示回答依据。
+4. 流式返回结果；检索阶段以 `RETRIEVING_KNOWLEDGE_BASE` 提示状态，回答内容随后以增量文本下发。
 
 知识库构建建议：
 

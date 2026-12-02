@@ -11,12 +11,10 @@ export interface ChatStreamParams {
 /**
  * 后端 DifyServiceImpl 翻译后的事件类型（字符串枚举，供前后端对齐）：
  * - WORKFLOW_STARTED                 工作流开始（携带 conversationId / messageId）
- * - INTENT_RECOGNITION_STARTED       意图识别开始
- * - INTENT_RECOGNITION_FINISHED      意图识别结束
- * - KNOWLEDGE_RETRIEVAL_STARTED      知识库检索开始
- * - KNOWLEDGE_RETRIEVAL_FINISHED     知识库检索完成（携带 result）
- * - TEXT_STARTED                     LLM 节点开始
- * - TEXT_FINISHED                    LLM 节点完成（携带该节点的完整 text）
+ * - RETRIEVING_MATERIALS             检索资料中（意图识别阶段）
+ * - RETRIEVING_KNOWLEDGE_BASE        检索知识库中（仅在知识库节点开始时触发）
+ * - GENERATING_CONTENT_STARTED       LLM 生成内容节点开始
+ * - GENERATING_CONTENT_FINISHED      LLM 生成内容节点完成（携带该节点的完整 text）
  * - MESSAGE                          流式文本增量（answer）
  * - WORKFLOW_FINISHED                工作流结束
  */
@@ -25,12 +23,10 @@ export interface ChatStreamParams {
  */
 export const ChatStreamEventType = {
   WORKFLOW_STARTED: 'WORKFLOW_STARTED',
-  INTENT_RECOGNITION_STARTED: 'INTENT_RECOGNITION_STARTED',
-  INTENT_RECOGNITION_FINISHED: 'INTENT_RECOGNITION_FINISHED',
-  KNOWLEDGE_RETRIEVAL_STARTED: 'KNOWLEDGE_RETRIEVAL_STARTED',
-  KNOWLEDGE_RETRIEVAL_FINISHED: 'KNOWLEDGE_RETRIEVAL_FINISHED',
-  TEXT_STARTED: 'TEXT_STARTED',
-  TEXT_FINISHED: 'TEXT_FINISHED',
+  RETRIEVING_MATERIALS: 'RETRIEVING_MATERIALS',
+  RETRIEVING_KNOWLEDGE_BASE: 'RETRIEVING_KNOWLEDGE_BASE',
+  GENERATING_CONTENT_STARTED: 'GENERATING_CONTENT_STARTED',
+  GENERATING_CONTENT_FINISHED: 'GENERATING_CONTENT_FINISHED',
   MESSAGE: 'MESSAGE',
   WORKFLOW_FINISHED: 'WORKFLOW_FINISHED',
 } as const
@@ -40,7 +36,7 @@ const KNOWN_EVENT_TYPES = new Set<string>(Object.values(ChatStreamEventType))
 
 export interface ChatStreamEvent {
   type: ChatStreamEventType
-  /** MESSAGE 的增量文本 / TEXT_FINISHED 的完整文本 */
+  /** MESSAGE 的增量文本 / GENERATING_CONTENT_FINISHED 的完整文本 */
   text?: string
   /** 知识库检索结果 */
   result?: string
@@ -63,6 +59,14 @@ function readString(payload: Record<string, unknown>, key: string): string | und
   return typeof value === 'string' ? value : undefined
 }
 
+/** 知识库检索结果可能是数组，统一序列化为可展示的文本 */
+function readResult(payload: Record<string, unknown>): string | undefined {
+  const value = payload.result
+  if (typeof value === 'string') return value
+  if (value === undefined || value === null) return undefined
+  return JSON.stringify(value, null, 2)
+}
+
 /**
  * 解析单条 SSE data 负载。
  * 后端统一输出 `{ type, ...data }` 的 JSON；同时兼容 [DONE] 与纯文本。
@@ -81,7 +85,7 @@ function parseSseData(raw: string): ChatStreamEvent | null {
     return {
       type: type as ChatStreamEventType,
       text: readString(payload, 'text'),
-      result: readString(payload, 'result'),
+      result: readResult(payload),
       conversationId: readString(payload, 'conversationId'),
       messageId: readString(payload, 'messageId'),
       createdAt: readString(payload, 'createdAt'),

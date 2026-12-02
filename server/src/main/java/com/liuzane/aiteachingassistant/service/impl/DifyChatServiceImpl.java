@@ -243,15 +243,17 @@ public class DifyChatServiceImpl implements DifyChatService {
           String nodeType = data.path("node_type").asText();
           String nodeTitle = data.path("title").asText();
 
+          // 意图识别阶段提示“正在检索资料”，知识库检索节点提示“正在检索知识库”
           if (nodeType.equals("knowledge-retrieval")) {
-            return Flux.just(toJson("KNOWLEDGE_RETRIEVAL_STARTED", obj));
+            return Flux.just(toJson("RETRIEVING_KNOWLEDGE_BASE", obj));
           } else if (nodeType.equals("llm")) {
             if (nodeTitle.contains("意图识别")) {
-              return Flux.just(toJson("INTENT_RECOGNITION_STARTED", obj));
+              return Flux.just(toJson("RETRIEVING_MATERIALS", obj));
             } else {
-              return Flux.just(toJson("TEXT_STARTED", obj));
+              return Flux.just(toJson("GENERATING_CONTENT_STARTED", obj));
             }
           }
+          return Flux.empty();
         }
 
         // 节点完成事件
@@ -263,18 +265,13 @@ public class DifyChatServiceImpl implements DifyChatService {
           String nodeType = data.path("node_type").asText();
           String nodeTitle = data.path("title").asText();
 
-          if ("knowledge-retrieval".equals(nodeType)) {
-            JsonNode result = data.path("outputs").path("result");
-            // result 是数组，直接 set，不要 asText()
-            obj.set("result", result.isArray() ? result : objectMapper.createArrayNode());
-            return Flux.just(toJson("KNOWLEDGE_RETRIEVAL_FINISHED", obj));
-          } else if ("llm".equals(nodeType)) {
+          if ("llm".equals(nodeType)) {
+            // 意图识别结束不再是独立阶段，下一节点直接覆盖前端状态
             if (nodeTitle.contains("意图识别")) {
-              return Flux.just(toJson("INTENT_RECOGNITION_FINISHED", obj));
-            } else {
-              obj.put("text", data.path("outputs").path("text").asText(""));
-              return Flux.just(toJson("TEXT_FINISHED", obj));
+              return Flux.empty();
             }
+            obj.put("text", data.path("outputs").path("text").asText(""));
+            return Flux.just(toJson("GENERATING_CONTENT_FINISHED", obj));
           }
           // 其他节点类型（start/end/if-else/代码节点等）不往下传
           return Flux.empty();
@@ -303,7 +300,7 @@ public class DifyChatServiceImpl implements DifyChatService {
         }
 
         default:
-          return Flux.empty(); // ping、node_finished 等静默丢弃
+          return Flux.empty(); // ping 等无需转发的事件静默丢弃
       }
     } catch (Exception e) {
       log.warn("解析 Dify SSE 事件失败: {}", dataStr, e);

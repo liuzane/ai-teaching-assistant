@@ -15,7 +15,7 @@ export interface ChatMessage {
   status: 'streaming' | 'done' | 'error'
   /** 生成阶段提示，如"正在检索知识库…""正在生成回答…" */
   stage?: string
-  /** 知识库检索结果（后端 KNOWLEDGE_RETRIEVAL_FINISHED 的 result） */
+  /** 知识库检索结果（后端 RETRIEVING_KNOWLEDGE_BASE 的 result） */
   sources?: string
 }
 

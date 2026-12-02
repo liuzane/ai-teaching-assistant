@@ -163,10 +163,10 @@ The backend normalizes Dify events; each SSE `data:` frame contains a plain JSON
 | Event type | Meaning |
 | --- | --- |
 | `WORKFLOW_STARTED` | Workflow started; carries `conversationId` and `messageId` |
-| `KNOWLEDGE_RETRIEVAL_STARTED` | Knowledge retrieval started |
-| `KNOWLEDGE_RETRIEVAL_FINISHED` | Retrieval finished; carries `result` (used as sources) |
-| `TEXT_STARTED` | LLM node started |
-| `TEXT_FINISHED` | LLM node finished; carries the node's full `text` |
+| `RETRIEVING_MATERIALS` | Retrieving materials (intent recognition stage) |
+| `RETRIEVING_KNOWLEDGE_BASE` | Retrieving from the knowledge base (emitted only when the retrieval node starts) |
+| `GENERATING_CONTENT_STARTED` | LLM node started |
+| `GENERATING_CONTENT_FINISHED` | LLM node finished; carries the node's full `text` |
 | `MESSAGE` | Incremental answer text |
 | `WORKFLOW_FINISHED` | Workflow ended; `[DONE]` is also mapped to this event |
 | `HEARTBEAT` | Emitted when the stream has been idle for one minute, preventing gateways from closing long-running connections |
@@ -180,7 +180,7 @@ The Dify application is expected to follow this flow:
 1. Receive the user question with conversation context.
 2. Run a knowledge-retrieval node against the textbook knowledge base (Grades 1–6, all subjects).
 3. Generate the answer with the retrieved chunks, keeping the citation metadata intact.
-4. Stream tokens back; the backend forwards retrieval results as `KNOWLEDGE_RETRIEVAL_FINISHED` so the UI can show which textbook content the answer is based on.
+4. Stream tokens back; the retrieval stage is signalled by `RETRIEVING_KNOWLEDGE_BASE` and the answer itself is streamed as incremental text.
 
 Tips for a good knowledge base:
 
