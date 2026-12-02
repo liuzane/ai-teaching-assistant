@@ -1,0 +1,17 @@
+/* LazyImg 骨架屏：图片加载中挂上 .lazy-img-skeleton，加载完成或失败后移除 */
+.lazy-img-skeleton {
+  min-height: 160px;
+  background-color: #fafbfc;
+  background-image: linear-gradient(90deg, #fafbfc 0%, #f0f2f5 50%, #fafbfc 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

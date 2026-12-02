@@ -5,6 +5,7 @@ import remarkBreaks from 'remark-breaks'
 import remarkDirective from 'remark-directive'
 import { visit } from 'unist-util-visit'
 import type { Root } from 'mdast'
+import LazyImg from '../../components/LazyImg'
 import ChatMessageActions from './ChatMessageActions'
 
 export interface ChatMessage {
@@ -98,6 +99,7 @@ export default function ChatMessageList({
                                 remarkDirective,
                                 remarkRelatedLessonImages,
                               ]}
+                              components={{ img: (props) => <LazyImg {...props} /> }}
                             >
                               {message.content}
                             </ReactMarkdown>

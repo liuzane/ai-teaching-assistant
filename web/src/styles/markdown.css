@@ -142,6 +142,8 @@
 }
 
 .markdown-body .related-lesson-images img {
+  /* 锁定宽高比，预留布局空间 */
+  aspect-ratio: 232 / 331;
   width: calc(50% - 2px);
   margin: 0;
 }
