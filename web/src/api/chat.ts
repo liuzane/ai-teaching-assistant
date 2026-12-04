@@ -234,32 +234,33 @@ export function stopChatMessage(conversationId: string) {
 }
 
 /**
- * 文字转语音（对应后端 POST /dify/text-to-audio）。
- * 接口直接返回音频二进制，axios 拦截器会按统一 Result 结构解析，因此这里使用 fetch。
+ * 文字转语音（对应后端 POST /audio/tts）。
+ * 接口直接返回音频二进制，request 对 blob 响应跳过统一 Result 解析。
+ * 语音合成耗时可能较长，因此关闭默认超时。
  * @param text 要合成的文本
- * @param voice 音色，不传则使用 Dify 应用配置的默认音色
- * @returns 音频 Blob 的 Object URL，使用完毕后需调用 URL.revokeObjectURL 释放
+ * @param voice 音色，不传则使用服务端默认音色
+ * @returns 音频 Object URL，使用完毕后需调用 URL.revokeObjectURL 释放
  */
-export async function textToAudio(text: string, voice?: string): Promise<string> {
-  const baseURL: string = import.meta.env.VITE_API_BASE_URL ?? '/api'
-  const token = getStorage(ACCESS_TOKEN_KEY)
-
-  const response = await fetch(`${baseURL}/dify/text-to-audio`, {
+export async function textToSpeech(text: string, voice?: string): Promise<string> {
+  const blob = await request<Blob>({
+    url: '/audio/tts',
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      ...(typeof token === 'string' && token
-        ? { Authorization: `Bearer ${token}` }
-        : {}),
-    },
-    body: JSON.stringify({ text, ...(voice ? { voice } : {}) }),
-    signal: AbortSignal.timeout(5 * 60 * 1000),
+    data: { text, ...(voice ? { voice } : {}) },
+    responseType: 'blob',
+    timeout: 0,
   })
 
-  if (!response.ok) {
-    throw new Error(`语音合成失败（HTTP ${response.status}）`)
-  }
-
-  const blob = await response.blob()
   return URL.createObjectURL(blob)
+}
+
+/**
+ * 语音转文字（对应后端 POST /audio/asr，multipart/form-data 上传音频文件）。
+ * 暂时仅声明接口，尚未接入调用方。
+ * @param file 待识别的音频文件
+ * @returns 识别出的文本
+ */
+export async function automaticSpeechRecognition(file: File): Promise<string> {
+  void file
+  // TODO: 接入 POST /audio/asr
+  throw new Error('语音转文字接口暂未接入')
 }

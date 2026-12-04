@@ -3,7 +3,7 @@ package com.liuzane.aiteachingassistant.model.dto.request;
 import lombok.Data;
 
 /**
- * Dify 文字转语音请求体
+ * 文字转语音请求体
  */
 @Data
 public class TextToAudioRequest {
@@ -14,7 +14,7 @@ public class TextToAudioRequest {
   private String text;
 
   /**
-   * 音色，为空时使用应用配置的默认音色。
+   * 音色，为空时使用服务端配置的默认音色。
    */
   private String voice;
 }

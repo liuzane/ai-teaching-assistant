@@ -84,6 +84,13 @@ http.interceptors.request.use(
 
 http.interceptors.response.use(
   (response: AxiosResponse<Response<unknown>>) => {
+    // 二进制响应（如 TTS 音频）不做统一 Result 结构解析
+    if (
+      response.config.responseType === 'blob' ||
+      response.config.responseType === 'arraybuffer'
+    ) {
+      return response
+    }
     const res = response.data
     if (res.code === SUCCESS_CODE) {
       response.data.success = true

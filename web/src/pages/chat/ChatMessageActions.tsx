@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
-import { textToAudio } from '@/api/chat'
+import { textToSpeech } from '@/api/chat'
 
 /** 去掉 Markdown 标记、图片链接与表情符号，只保留中文、数字和标点，用于语音合成 */
 function toSpeechText(markdown: string) {
@@ -20,7 +20,7 @@ function toSpeechText(markdown: string) {
         .trim(),
     )
     .filter(Boolean)
-    .join('\n')
+    .join('。')
 }
 
 /**
@@ -41,27 +41,35 @@ export default function ChatMessageActions({
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [audioLoading, setAudioLoading] = useState(false)
   const [playing, setPlaying] = useState(false)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  // 音频地址就绪且处于播放状态时播放；停止播放或组件卸载时暂停
+  // audioUrl 就绪时创建唯一的 audio 实例；换源或卸载时暂停并释放 Object URL
   useEffect(() => {
-    if (!audioUrl || !playing) return
+    if (!audioUrl) return
     const audio = new Audio(audioUrl)
     audio.onended = () => setPlaying(false)
     audio.onerror = () => {
       setPlaying(false)
       setAudioUrl(null)
     }
-    void audio.play().catch(() => setPlaying(false))
+    audioRef.current = audio
     return () => {
       audio.pause()
+      URL.revokeObjectURL(audioUrl)
+      audioRef.current = null
     }
-  }, [audioUrl, playing])
-
-  // 音频地址变化或组件卸载时释放 Object URL
-  useEffect(() => {
-    if (!audioUrl) return
-    return () => URL.revokeObjectURL(audioUrl)
   }, [audioUrl])
+
+  // playing 只负责播放/暂停，复用同一实例，支持从暂停处续播
+  useEffect(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    if (playing) {
+      void audio.play().catch(() => setPlaying(false))
+    } else {
+      audio.pause()
+    }
+  }, [playing])
 
   const handleCopy = async () => {
     try {
@@ -97,7 +105,7 @@ export default function ChatMessageActions({
 
     setAudioLoading(true)
     try {
-      setAudioUrl(await textToAudio(toSpeechText(content)))
+      setAudioUrl(await textToSpeech(toSpeechText(content)))
       setPlaying(true)
     } catch (error) {
       console.error('语音播放失败', error)

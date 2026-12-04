@@ -1,21 +1,16 @@
 package com.liuzane.aiteachingassistant.controller;
 
-import java.time.Duration;
-
 import com.liuzane.aiteachingassistant.common.Result;
 import com.liuzane.aiteachingassistant.enums.ResultCodeEnum;
 import com.liuzane.aiteachingassistant.model.dto.request.ConversationRenameRequest;
-import com.liuzane.aiteachingassistant.model.dto.request.TextToAudioRequest;
 import com.liuzane.aiteachingassistant.model.dto.response.ConversationListResponse;
 import com.liuzane.aiteachingassistant.model.dto.response.ConversationMessageResponse;
 import com.liuzane.aiteachingassistant.model.dto.response.WorkflowRunDetailResponse;
-import com.liuzane.aiteachingassistant.service.DifyAudioService;
 import com.liuzane.aiteachingassistant.service.DifyChatService;
 import com.liuzane.aiteachingassistant.service.DifyConversationService;
 import com.liuzane.aiteachingassistant.utils.ToolsUtil;
 
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -26,11 +21,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.context.request.async.DeferredResult;
-import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
-import reactor.core.Disposable;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -41,7 +33,6 @@ public class DifyController {
 
   private final DifyChatService difyChatService;
   private final DifyConversationService difyConversationService;
-  private final DifyAudioService difyAudioService;
 
   /**
    * 发送对话消息（对应 Dify POST /chat-messages）
@@ -128,36 +119,5 @@ public class DifyController {
     @PathVariable String conversationId) {
     return difyConversationService.deleteConversation(conversationId, ToolsUtil.extractUserId(userInfoStr))
         .then(Mono.just(Result.<Void>success(null)));
-  }
-
-  /**
-   * 文字转语音（对应 Dify POST /text-to-audio），直接返回音频二进制内容
-   */
-  @PostMapping("/text-to-audio")
-  public DeferredResult<ResponseEntity<byte[]>> textToAudio(
-    @AuthenticationPrincipal String userInfoStr,
-    @RequestBody TextToAudioRequest request) {
-    DeferredResult<ResponseEntity<byte[]>> deferredResult =
-        new DeferredResult<>(Duration.ofMinutes(5).toMillis());
-    Disposable disposable = difyAudioService.textToAudio(request.getText(), request.getVoice(),
-            ToolsUtil.extractUserId(userInfoStr))
-        .map(data -> ResponseEntity.ok()
-            .contentType(MediaType.parseMediaType(data.getContentType()))
-            .body(data.getAudio()))
-        .subscribe(deferredResult::setResult, deferredResult::setErrorResult);
-    deferredResult.onTimeout(disposable::dispose);
-    return deferredResult;
-  }
-
-  /**
-   * 语音转文字（对应 Dify POST /audio-to-text）
-   */
-  @PostMapping(value = "/audio-to-text", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-  public Mono<Result<String>> audioToText(
-    @AuthenticationPrincipal String userInfoStr,
-    @RequestParam("file") MultipartFile file) {
-    return difyAudioService.audioToText(file, ToolsUtil.extractUserId(userInfoStr))
-        .map(Result::<String>success)
-        .onErrorResume(e -> Mono.just(Result.fail(ResultCodeEnum.FAILURE.getCode(), e.getMessage())));
   }
 }

@@ -6,12 +6,13 @@ import java.util.Map;
 import java.util.function.Function;
 
 import com.liuzane.aiteachingassistant.model.dto.response.TextToAudioResponse;
-import com.liuzane.aiteachingassistant.service.DifyAudioService;
+import com.liuzane.aiteachingassistant.service.AudioService;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
-import org.springframework.http.HttpHeaders;
+import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.core.io.buffer.DataBufferUtils;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.MultipartBodyBuilder;
@@ -25,18 +26,33 @@ import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Mono;
 import tools.jackson.databind.ObjectMapper;
 
+/**
+ * 音频服务实现：直接对接 kokoro-fastapi（TTS）与 funasr-api（ASR），不再经过 Dify。
+ */
 @Slf4j
 @Service
-public class DifyAudioServiceImpl implements DifyAudioService {
+public class AudioServiceImpl implements AudioService {
 
-  /** 音频体积较大（转写上限 1 GB），放宽 WebClient 的内存缓冲上限 */
-  private static final int MAX_IN_MEMORY_SIZE = 1024 * 1024 * 1024;
+  /** 音频体积可能较大，放宽 WebClient 的内存缓冲上限 */
+  private static final int MAX_IN_MEMORY_SIZE = 512 * 1024 * 1024;
 
-  @Value("${dify.api.url}")
-  private String difyApiUrl;
+  @Value("${audio.tts.base-url}")
+  private String ttsBaseUrl;
 
-  @Value("${dify.api.key}")
-  private String apiKey;
+  @Value("${audio.tts.model:kokoro}")
+  private String ttsModel;
+
+  @Value("${audio.tts.default-voice:af_heart}")
+  private String defaultVoice;
+
+  @Value("${audio.tts.response-format:mp3}")
+  private String ttsResponseFormat;
+
+  @Value("${audio.asr.base-url}")
+  private String asrBaseUrl;
+
+  @Value("${audio.asr.model:sensevoice}")
+  private String asrModel;
 
   private final WebClient webClient = WebClient.builder()
       .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(MAX_IN_MEMORY_SIZE))
@@ -45,24 +61,22 @@ public class DifyAudioServiceImpl implements DifyAudioService {
   private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
-  public Mono<TextToAudioResponse> textToAudio(String text, String voice, String userId) {
+  public Mono<TextToAudioResponse> textToSpeech(String text, String voice, String userId) {
     if (text == null || text.isBlank()) {
       return Mono.error(new RuntimeException("合成文本不能为空"));
     }
 
     Map<String, Object> body = new HashMap<>();
-    body.put("text", text);
-    body.put("streaming", true);
-    if (voice != null && !voice.isBlank()) {
-      body.put("voice", voice);
-    }
-    if (userId != null && !userId.isBlank()) {
-      body.put("user", userId);
-    }
+    body.put("model", ttsModel);
+    body.put("input", text);
+    // voice 为必填字段，前端未传时回退到配置的默认音色
+    body.put("voice", (voice == null || voice.isBlank()) ? defaultVoice : voice);
+    body.put("response_format", ttsResponseFormat);
+    // 流式读取上游音频，避免等待完整音频生成后再返回
+    body.put("stream", true);
 
     return webClient.post()
-        .uri(difyApiUrl + "/text-to-audio")
-        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+        .uri(ttsBaseUrl + "/audio/speech")
         .contentType(MediaType.APPLICATION_JSON)
         .bodyValue(body)
         .exchangeToMono(response -> {
@@ -79,18 +93,21 @@ public class DifyAudioServiceImpl implements DifyAudioService {
           }
           MediaType contentType = response.headers().contentType()
               .orElse(MediaType.parseMediaType("audio/mpeg"));
-          return response.bodyToMono(byte[].class)
-              .map(bytes -> {
-                TextToAudioResponse audioResponse = new TextToAudioResponse();
-                audioResponse.setAudio(bytes);
-                audioResponse.setContentType(contentType.toString());
-                return audioResponse;
-              });
+          TextToAudioResponse audioResponse = new TextToAudioResponse();
+          audioResponse.setAudio(response.bodyToFlux(DataBuffer.class)
+              .map(buffer -> {
+                byte[] bytes = new byte[buffer.readableByteCount()];
+                buffer.read(bytes);
+                DataBufferUtils.release(buffer);
+                return bytes;
+              }));
+          audioResponse.setContentType(contentType.toString());
+          return Mono.just(audioResponse);
         });
   }
 
   @Override
-  public Mono<String> audioToText(MultipartFile file, String userId) {
+  public Mono<String> automaticSpeechRecognition(MultipartFile file, String userId) {
     if (file == null || file.isEmpty()) {
       return Mono.error(new RuntimeException("请上传音频文件"));
     }
@@ -105,17 +122,16 @@ public class DifyAudioServiceImpl implements DifyAudioService {
     MultipartBodyBuilder builder = new MultipartBodyBuilder();
     builder.part("file", toResource(content, file.getOriginalFilename()))
         .contentType(resolveContentType(file.getContentType()));
-    if (userId != null && !userId.isBlank()) {
-      builder.part("user", userId);
-    }
+    builder.part("model", asrModel);
+    // 显式声明返回 JSON，便于从响应中取 text 字段
+    builder.part("response_format", "json");
 
     return webClient.post()
-        .uri(difyApiUrl + "/audio-to-text")
-        .header(HttpHeaders.AUTHORIZATION, "Bearer " + apiKey)
+        .uri(asrBaseUrl + "/audio/transcriptions")
         .contentType(MediaType.MULTIPART_FORM_DATA)
         .body(BodyInserters.fromMultipartData(builder.build()))
         .exchangeToMono(response -> handleResponse(response,
-            respBody -> objectMapper.readTree(respBody).path("text").asText(), "语音转文字"));
+            respBody -> objectMapper.readTree(respBody).path("text").asString(), "语音转文字"));
   }
 
   /**
