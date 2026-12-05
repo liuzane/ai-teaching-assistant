@@ -19,7 +19,6 @@ const cdnExternals: (string | RegExp)[] = [
   /^remark-breaks(\/.*)?$/,
   /^remark-directive(\/.*)?$/,
   /^@reduxjs\/toolkit(\/.*)?$/,
-  /^axios(\/.*)?$/,
 ]
 
 // https://vite.dev/config/

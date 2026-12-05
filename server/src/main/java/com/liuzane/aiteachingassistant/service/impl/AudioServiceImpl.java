@@ -42,7 +42,7 @@ public class AudioServiceImpl implements AudioService {
   @Value("${audio.tts.model:kokoro}")
   private String ttsModel;
 
-  @Value("${audio.tts.default-voice:af_heart}")
+  @Value("${audio.tts.default-voice:zf_xiaoyi}")
   private String defaultVoice;
 
   @Value("${audio.tts.response-format:mp3}")
@@ -79,30 +79,32 @@ public class AudioServiceImpl implements AudioService {
         .uri(ttsBaseUrl + "/audio/speech")
         .contentType(MediaType.APPLICATION_JSON)
         .bodyValue(body)
-        .exchangeToMono(response -> {
-          HttpStatusCode status = response.statusCode();
-          if (!status.is2xxSuccessful()) {
-            return response.bodyToMono(String.class)
-                .defaultIfEmpty("")
-                .flatMap(errBody -> {
-                  String snippet = errBody.length() > 200 ? errBody.substring(0, 200) + "..." : errBody;
-                  String msg = String.format("文字转语音失败: HTTP %d, 响应片段=%s", status.value(), snippet);
-                  log.error(msg);
-                  return Mono.error(new RuntimeException(msg));
-                });
-          }
-          MediaType contentType = response.headers().contentType()
-              .orElse(MediaType.parseMediaType("audio/mpeg"));
+        .retrieve()
+        .onStatus(status -> !status.is2xxSuccessful(), response -> response.bodyToMono(String.class)
+            .defaultIfEmpty("")
+            .flatMap(errBody -> {
+              String snippet = errBody.length() > 200 ? errBody.substring(0, 200) + "..." : errBody;
+              String msg = String.format("文字转语音失败: HTTP %d, 响应片段=%s",
+                  response.statusCode().value(), snippet);
+              log.error(msg);
+              return Mono.error(new RuntimeException(msg));
+            }))
+        // 必须用 toEntityFlux：它会等到返回的 Flux 被消费/终止后才释放上游响应体。
+        // 若用 exchangeToMono + Mono.just(持有一个未订阅的 Flux)，Mono 完成时会立即
+        // releaseBody() 把音频流排空，调用方随后订阅只能拿到空流或直接挂住。
+        .toEntityFlux(DataBuffer.class)
+        .map(entity -> {
+          MediaType contentType = entity.getHeaders().getContentType();
           TextToAudioResponse audioResponse = new TextToAudioResponse();
-          audioResponse.setAudio(response.bodyToFlux(DataBuffer.class)
-              .map(buffer -> {
-                byte[] bytes = new byte[buffer.readableByteCount()];
-                buffer.read(bytes);
-                DataBufferUtils.release(buffer);
-                return bytes;
-              }));
-          audioResponse.setContentType(contentType.toString());
-          return Mono.just(audioResponse);
+          audioResponse.setAudio(entity.getBody().map(buffer -> {
+            byte[] bytes = new byte[buffer.readableByteCount()];
+            buffer.read(bytes);
+            DataBufferUtils.release(buffer);
+            return bytes;
+          }));
+          audioResponse.setContentType(
+              (contentType != null ? contentType : MediaType.parseMediaType("audio/mpeg")).toString());
+          return audioResponse;
         });
   }
 

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/components/Icon'
-import { textToSpeech } from '@/api/chat'
+import { textToSpeech } from '@/api/audio'
 
 /** 去掉 Markdown 标记、图片链接与表情符号，只保留中文、数字和标点，用于语音合成 */
 function toSpeechText(markdown: string) {
@@ -10,6 +10,7 @@ function toSpeechText(markdown: string) {
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1') // 链接只保留文字
     .replace(/<[^>]+>/g, '') // HTML 标签
     .replace(/```[\s\S]*?```|`[^`]*`/g, '') // 代码
+    .replace(/[（(]\s*(?:[A-Za-z\u00c0-\u024f]+\s*)+[)）]/g, '') // 拼音注音连同括号一起去掉；括号内有中文则保留
     .replace(/[^0-9\u4e00-\u9fa5\u3000-\u303f\uff01-\uff20\uff3b-\uff40\uff5b-\uff65\u00b7\u2014\u2018-\u201d\u2026\s]/g, ' ')
     .split('\n')
     .map((line) =>
@@ -38,38 +39,128 @@ export default function ChatMessageActions({
   onEdit?: (content: string) => void
 }) {
   const [copied, setCopied] = useState(false)
-  const [audioUrl, setAudioUrl] = useState<string | null>(null)
   const [audioLoading, setAudioLoading] = useState(false)
   const [playing, setPlaying] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const abortRef = useRef<(() => void) | null>(null)
+  const objectUrlRef = useRef<string | null>(null)
 
-  // audioUrl 就绪时创建唯一的 audio 实例；换源或卸载时暂停并释放 Object URL
-  useEffect(() => {
-    if (!audioUrl) return
-    const audio = new Audio(audioUrl)
-    audio.onended = () => setPlaying(false)
-    audio.onerror = () => {
-      setPlaying(false)
-      setAudioUrl(null)
-    }
-    audioRef.current = audio
-    return () => {
+  // 卸载时中止音频流、暂停播放并释放 Object URL
+  useEffect(
+    () => () => {
+      abortRef.current?.()
+      audioRef.current?.pause()
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current)
+    },
+    [],
+  )
+
+  /** 停止当前音频并中断流式请求，确保下次播放重新合成 */
+  const resetAudio = () => {
+    abortRef.current?.()
+    abortRef.current = null
+    const audio = audioRef.current
+    if (audio) {
       audio.pause()
-      URL.revokeObjectURL(audioUrl)
+      audio.removeAttribute('src')
+      audio.load()
       audioRef.current = null
     }
-  }, [audioUrl])
-
-  // playing 只负责播放/暂停，复用同一实例，支持从暂停处续播
-  useEffect(() => {
-    const audio = audioRef.current
-    if (!audio) return
-    if (playing) {
-      void audio.play().catch(() => setPlaying(false))
-    } else {
-      audio.pause()
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+      objectUrlRef.current = null
     }
-  }, [playing])
+    setAudioLoading(false)
+    setPlaying(false)
+  }
+
+  /** 流式合成并边收边播：支持 MediaSource 时增量追加音频片段，否则等整段音频收齐后播放 */
+  const startStream = () => {
+    setAudioLoading(true)
+
+    let contentType = 'audio/mpeg'
+    let mediaSource: MediaSource | null = null
+    let sourceBuffer: SourceBuffer | null = null
+    let ended = false
+    const queue: Uint8Array<ArrayBuffer>[] = []
+    const chunks: Uint8Array<ArrayBuffer>[] = []
+
+    const play = () => {
+      const audio = audioRef.current
+      if (!audio) return
+      void audio.play().then(() => setPlaying(true)).catch(() => setPlaying(false))
+    }
+
+    const endOfStream = () => {
+      if (mediaSource?.readyState === 'open') mediaSource.endOfStream()
+    }
+
+    // SourceBuffer 同一时间只允许一次 append，前一段完成后继续追加队列
+    const appendNext = () => {
+      if (!sourceBuffer || sourceBuffer.updating || queue.length === 0) return
+      sourceBuffer.appendBuffer(queue.shift() as Uint8Array<ArrayBuffer>)
+    }
+
+    const finishIfDrained = () => {
+      if (ended && !sourceBuffer?.updating && queue.length === 0) endOfStream()
+    }
+
+    abortRef.current = textToSpeech(toSpeechText(content), {
+      onStart: (mime) => {
+        contentType = mime
+        // 浏览器不支持该容器格式时退回整段 Blob 播放
+        if (!MediaSource.isTypeSupported(mime)) return
+
+        mediaSource = new MediaSource()
+        objectUrlRef.current = URL.createObjectURL(mediaSource)
+        const audio = new Audio(objectUrlRef.current)
+        audio.onended = () => setPlaying(false)
+        audioRef.current = audio
+
+        mediaSource.addEventListener(
+          'sourceopen',
+          () => {
+            if (!mediaSource) return
+            sourceBuffer = mediaSource.addSourceBuffer(mime)
+            sourceBuffer.addEventListener('updateend', () => {
+              appendNext()
+              setAudioLoading(false)
+              finishIfDrained()
+            })
+            appendNext()
+            play()
+          },
+          { once: true },
+        )
+      },
+      onChunk: (chunk) => {
+        if (!mediaSource) {
+          chunks.push(chunk)
+          return
+        }
+        queue.push(chunk)
+        appendNext()
+      },
+      onDone: () => {
+        ended = true
+        setAudioLoading(false)
+        if (mediaSource) {
+          finishIfDrained()
+          return
+        }
+        // 回退：整段音频收齐后一次性播放
+        objectUrlRef.current = URL.createObjectURL(new Blob(chunks, { type: contentType }))
+        const audio = new Audio(objectUrlRef.current)
+        audio.onended = () => setPlaying(false)
+        audioRef.current = audio
+        play()
+      },
+      onError: (error) => {
+        console.error('语音播放失败', error)
+        resetAudio()
+      },
+    })
+  }
 
   const handleCopy = async () => {
     try {
@@ -91,27 +182,16 @@ export default function ChatMessageActions({
     }
   }
 
-  /** 点击播放：首次点击请求文字转语音接口，之后复用已生成的音频；播放中点击则停止 */
-  const handlePlay = async () => {
-    if (audioLoading) return
-    if (playing) {
-      setPlaying(false)
-      return
-    }
-    if (audioUrl) {
-      setPlaying(true)
+  /** 播放或停止语音；停止后再次播放会重新发起请求，不从上次位置续播 */
+  const handlePlay = () => {
+    if (audioLoading || playing) {
+      resetAudio()
       return
     }
 
-    setAudioLoading(true)
-    try {
-      setAudioUrl(await textToSpeech(toSpeechText(content)))
-      setPlaying(true)
-    } catch (error) {
-      console.error('语音播放失败', error)
-    } finally {
-      setAudioLoading(false)
-    }
+    // 自然播放结束后也丢弃旧音频，保证每次播放都重新合成
+    if (audioRef.current) resetAudio()
+    startStream()
   }
 
   const handleEdit = () => {
@@ -140,13 +220,12 @@ export default function ChatMessageActions({
         <button
           type="button"
           onClick={handlePlay}
-          disabled={audioLoading}
-          className="flex items-center gap-1 rounded-md p-1 text-xs cursor-pointer hover:bg-gray-100 hover:text-gray-600 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-          aria-label={playing ? '停止播放' : '播放语音'}
-          title={audioLoading ? '正在合成语音…' : playing ? '停止播放' : '播放语音'}
+          className="flex items-center gap-1 rounded-md p-1 text-xs cursor-pointer hover:bg-gray-100 hover:text-gray-600 transition-colors"
+          aria-label={audioLoading || playing ? '停止播放' : '播放语音'}
+          title={audioLoading ? '停止语音合成' : playing ? '停止播放' : '播放语音'}
         >
           <Icon
-            type={playing ? 'pause' : 'speaker'}
+            type={audioLoading || playing ? 'pause' : 'speaker'}
             size={14}
             className={audioLoading ? 'animate-pulse' : undefined}
           />
