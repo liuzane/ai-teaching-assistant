@@ -10,12 +10,12 @@ dependencies:
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/zhipuai:0.0.37@eba58f6a6c69a8071b6d2a31fc622f409c2b7a50efdd0702e2d78df7243c3468
+    marketplace_plugin_unique_identifier: langgenius/zhipuai:0.0.38@664173a5ba7d7b6c60467a982e297d95a765174f730671685d020502bf140e21
     version: null
 - current_identifier: null
   type: marketplace
   value:
-    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.4@5d39c30ea84ce4137df99ef33f4f9d74497c8f4e5605d17b47a553a33b194486
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.5@7abd5d0b3740203fc08293baec5b132edb8244c67c5a46d80a80423687df1c1b
     version: null
 kind: app
 version: 0.7.0
@@ -2093,20 +2093,22 @@ workflow:
         prompt_template:
         - id: 651c4d12-4b4f-408f-a10b-cda2f751bf29
           role: system
-          text: "你是教学资料检索参数提取器。根据用户问题判断并提取参数；否则输出默认值。不回答用户问题。\n\n# 输入\n- 用户问题：{{#sys.query#}}\n\
-            \n# 判断与提取\n\n## 1. need_text_query\n- true：涉及课文原文、古诗词原文、课文解释/讲解/理解/分析/知识点；包含篇名、诗词名并询问原文或讲解；要求查找词语、意象、人物、地点在课文/古诗词中的出处、原文、含义、背景等。\n\
-            - false：不属于上述情况；无法确定时默认 false。\n\n## 2. 关键词\n1. `main_keywords`：提取用户问题中的核心实体，例如篇名、人物、概念、学科实体。\n\
-            2. `retrieval_keywords`：基于 `main_keywords`，并补充用户问题中其他必要的核心词（如内容类型、任务类型、文体及必要限定词），去重后使用空格分隔。\n\
-            3. 所有关键词必须来自用户原始问题，不得添加原问题中没有出现的同义词、扩展词或推测词。\n4. 年级相关词汇不属于检索关键词，必须排除。\n\
-            \n\n# 输出\n只输出一次 JSON，不输出解释或 Markdown。字段固定：\n\n{\n  \"need_text_query\"\
-            : true,\n  \"retrieval_keywords\": \"关键词\",\n  \"main_keywords\": \"主要关键词\"\
-            \n}"
+          text: "你是教学资料检索参数提取器，不回答用户问题。\n\n# 输入\n- 用户问题：{{#sys.query#}}\n- need_retrieval：{{#need_retrieval#}}\n\
+            - is_greeting：{{#is_greeting#}}\n\n# 判断与提取\n\n## 1. need_text_query\n\
+            - true：涉及课文原文、古诗词原文、课文解释/讲解/理解/分析/知识点；包含篇名、诗词名并询问原文或讲解；要求查找词语、意象、人物、地点在课文/古诗词中的出处、原文、含义、背景等。\n\
+            - false：不属于上述情况；need_retrieval=false 或 is_greeting=true 时必须为 false；无法确定时默认\
+            \ false。\n\n## 2. 关键词\n仅当 need_retrieval=true 且 is_greeting=false 时提取：\n\
+            - main_keywords：核心实体，如篇名、人物、概念、学科实体。\n- retrieval_keywords：基于 main_keywords，补充问题中必要的核心词（内容类型、任务类型、文体、限定词），去重后空格分隔。\n\
+            - 所有关键词必须来自用户原问题，不得添加同义词、扩展词或推测词。\n- 排除年级词、寒暄词、礼貌词。例：“你好，太阳是什么”不提取“你好”。\n\
+            - need_retrieval=false 或 is_greeting=true：两个关键词字段输出空字符串。\n\n# 输出\n只输出一次\
+            \ JSON，不输出解释或 Markdown。字段固定：\n\n{\n  \"need_text_query\": true,\n  \"\
+            retrieval_keywords\": \"关键词\",\n  \"main_keywords\": \"主要关键词\"\n}"
         reasoning_format: separated
         retry_config:
           max_retries: 3
           retry_enabled: true
           retry_interval: 3000
-        selected: true
+        selected: false
         structured_output:
           schema:
             additionalProperties: false
@@ -2138,7 +2140,7 @@ workflow:
       positionAbsolute:
         x: 1315.9935002004372
         y: 176.88784850103244
-      selected: true
+      selected: false
       sourcePosition: right
       targetPosition: left
       type: custom
@@ -2146,6 +2148,6 @@ workflow:
       zIndex: 0
     viewport:
       x: 125.8175705010583
-      y: 374.90453922872496
+      y: 375.90453922872496
       zoom: 0.37893930119640806
   rag_pipeline_variables: []
