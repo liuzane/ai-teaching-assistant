@@ -9,10 +9,10 @@ export interface ConversationListItem {
   name: string
   introduction: string
   status: string
-  /** 创建时间（秒级 Unix 时间戳） */
-  createdAt: number
-  /** 更新时间（秒级 Unix 时间戳） */
-  updatedAt: number
+  /** 创建时间（字符串形式的秒级 Unix 时间戳） */
+  createdAt: string
+  /** 更新时间（字符串形式的秒级 Unix 时间戳） */
+  updatedAt: string
 }
 
 export interface ConversationListResponse {
@@ -31,8 +31,8 @@ export interface ConversationMessageItem {
   /** normal / error / stopped */
   status: string
   error: string | null
-  /** 创建时间（秒级 Unix 时间戳） */
-  createdAt: number
+  /** 创建时间（字符串形式的秒级 Unix 时间戳） */
+  createdAt: string
 }
 
 export interface ConversationMessageResponse {

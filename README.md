@@ -163,7 +163,6 @@ The backend normalizes Dify events; each SSE `data:` frame contains a plain JSON
 | Event type | Meaning |
 | --- | --- |
 | `WORKFLOW_STARTED` | Workflow started; carries `conversationId` and `messageId` |
-| `RETRIEVING_MATERIALS` | Retrieving materials (intent recognition stage) |
 | `RETRIEVING_KNOWLEDGE_BASE` | Retrieving from the knowledge base (emitted only when the retrieval node starts) |
 | `GENERATING_CONTENT_STARTED` | LLM node started |
 | `GENERATING_CONTENT_FINISHED` | LLM node finished; carries the node's full `text` |

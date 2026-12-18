@@ -448,8 +448,9 @@ export default function Chat() {
       {
         onEvent: (event) => {
           switch (event.type) {
-            // 工作流开始：记录会话，用于下一轮续接
+            // 工作流开始：记录会话并提示正在分析问题
             case ChatStreamEventType.WORKFLOW_STARTED:
+              patchAssistantStatus((m) => ({ ...m, text: '正在分析问题…' }))
               if (event.conversationId) {
                 const isNew = !conversationIdRef.current
                 conversationIdRef.current = event.conversationId
@@ -460,11 +461,6 @@ export default function Chat() {
                   loadConversationList()
                 }
               }
-              break
-            
-            // 意图识别阶段
-            case ChatStreamEventType.RETRIEVING_MATERIALS:
-              patchAssistantStatus((m) => ({ ...m, text: '正在检索资料…' }))
               break
 
             // 知识库检索阶段（仅节点开始时触发，结束无事件）

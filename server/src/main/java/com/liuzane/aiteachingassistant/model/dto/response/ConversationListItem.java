@@ -18,6 +18,6 @@ public class ConversationListItem {
   private String introduction;
   /** 会话输入变量 */
   private Map<String, Object> inputs;
-  private Long createdAt;
-  private Long updatedAt;
+  private String createdAt;
+  private String updatedAt;
 }

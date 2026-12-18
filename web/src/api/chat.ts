@@ -9,7 +9,6 @@ export interface ChatStreamParams {
 /**
  * 后端 DifyServiceImpl 翻译后的事件类型（字符串枚举，供前后端对齐）：
  * - WORKFLOW_STARTED                 工作流开始（携带 conversationId / messageId）
- * - RETRIEVING_MATERIALS             检索资料中（意图识别阶段）
  * - RETRIEVING_KNOWLEDGE_BASE        检索知识库中（仅在知识库节点开始时触发）
  * - GENERATING_CONTENT_STARTED       LLM 生成内容节点开始
  * - GENERATING_CONTENT_FINISHED      LLM 生成内容节点完成（携带该节点的完整 text）
@@ -21,7 +20,6 @@ export interface ChatStreamParams {
  */
 export const ChatStreamEventType = {
   WORKFLOW_STARTED: 'WORKFLOW_STARTED',
-  RETRIEVING_MATERIALS: 'RETRIEVING_MATERIALS',
   RETRIEVING_KNOWLEDGE_BASE: 'RETRIEVING_KNOWLEDGE_BASE',
   GENERATING_CONTENT_STARTED: 'GENERATING_CONTENT_STARTED',
   GENERATING_CONTENT_FINISHED: 'GENERATING_CONTENT_FINISHED',
@@ -193,8 +191,8 @@ export interface WorkflowRunDetail {
   error: string | null
   /** 总耗时（秒），不含暂停时间，可能为 null */
   elapsedTime: number | null
-  /** 创建时间（秒级 Unix 时间戳） */
-  createdAt: number
+  /** 创建时间（字符串形式的秒级 Unix 时间戳） */
+  createdAt: string
   /** 结束时间（秒级 Unix 时间戳），可能为 null */
   finishedAt: number | null
 }

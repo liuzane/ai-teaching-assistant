@@ -18,7 +18,7 @@ public class ConversationMessageItem {
   private JsonNode feedback;
   private String status;
   private String error;
-  private Long createdAt;
+  private String createdAt;
   private Integer messageTokens;
   private Integer answerTokens;
 }

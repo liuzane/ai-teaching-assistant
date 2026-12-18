@@ -52,25 +52,27 @@ interface ChatHistoryListProps {
 const pad = (value: number) => String(value).padStart(2, '0')
 
 /**
- * 取秒级时间戳对应的本地日期键（YYYY-MM-DD），用于按日期分组与排序
- * @param {number} [timestamp] 秒级时间戳，缺省或非法时返回空字符串
+ * 取字符串形式的秒级时间戳对应的本地日期键（YYYY-MM-DD），用于按日期分组与排序
+ * @param {string} [timestamp] 字符串形式的秒级时间戳，缺省或非法时返回空字符串
  * @returns {string} 可按字符串排序的日期键
  */
-function getDateKey(timestamp?: number) {
-  if (!timestamp) return ''
-  const date = new Date(timestamp * 1000)
+function getDateKey(timestamp?: string) {
+  const seconds = Number(timestamp)
+  if (!seconds) return ''
+  const date = new Date(seconds * 1000)
   if (Number.isNaN(date.getTime())) return ''
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
 }
 
 /**
- * 把秒级时间戳格式化为分组标签：今天/昨天/X月X日/XXXX年X月X日
- * @param {number} [timestamp] 秒级时间戳，缺省或非法时返回空字符串
+ * 把字符串形式的秒级时间戳格式化为分组标签：今天/昨天/X月X日/XXXX年X月X日
+ * @param {string} [timestamp] 字符串形式的秒级时间戳，缺省或非法时返回空字符串
  * @returns {string} 当日显示“今天”，前一日显示“昨天”，同年显示“X月X日”，跨年显示“XXXX年X月X日”
  */
-function formatUpdatedAt(timestamp?: number) {
-  if (!timestamp) return ''
-  const date = new Date(timestamp * 1000)
+function formatUpdatedAt(timestamp?: string) {
+  const seconds = Number(timestamp)
+  if (!seconds) return ''
+  const date = new Date(seconds * 1000)
   if (Number.isNaN(date.getTime())) return ''
 
   const now = new Date()
@@ -138,7 +140,7 @@ export default function ChatHistoryList({
       .map(([key, group]) => ({
         key,
         label: group.label,
-        items: [...group.items].sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)),
+        items: [...group.items].sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0)),
       }))
   }, [items])
 

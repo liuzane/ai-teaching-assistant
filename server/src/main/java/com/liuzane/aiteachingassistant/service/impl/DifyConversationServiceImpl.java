@@ -71,8 +71,8 @@ public class DifyConversationServiceImpl implements DifyConversationService {
               item.setName(node.path("name").asText());
               item.setStatus(node.path("status").asText());
               item.setIntroduction(nullableText(node, "introduction"));
-              item.setCreatedAt(node.path("created_at").asLong());
-              item.setUpdatedAt(node.path("updated_at").asLong());
+              item.setCreatedAt(node.path("created_at").asText());
+              item.setUpdatedAt(node.path("updated_at").asText());
               JsonNode inputsNode = node.path("inputs");
               if (inputsNode.isObject() && !inputsNode.isEmpty()) {
                 try {
@@ -132,7 +132,7 @@ public class DifyConversationServiceImpl implements DifyConversationService {
               item.setFeedback(node.path("feedback"));
               item.setStatus(node.path("status").asText());
               item.setError(nullableText(node, "error"));
-              item.setCreatedAt(node.path("created_at").asLong());
+              item.setCreatedAt(node.path("created_at").asText());
               item.setMessageTokens(node.path("message_tokens").asInt());
               item.setAnswerTokens(node.path("answer_tokens").asInt());
               items.add(item);

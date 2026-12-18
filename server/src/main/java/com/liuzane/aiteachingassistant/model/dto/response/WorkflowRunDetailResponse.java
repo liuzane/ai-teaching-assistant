@@ -17,8 +17,8 @@ public class WorkflowRunDetailResponse {
   private String error;
   /** 总耗时（秒），不含暂停时间，可能为 null */
   private Double elapsedTime;
-  /** 工作流运行创建时的 Unix 时间戳 */
-  private Long createdAt;
+  /** 工作流运行创建时的 Unix 时间戳字符串 */
+  private String createdAt;
   /** 工作流运行结束时的 Unix 时间戳，可能为 null */
   private Long finishedAt;
 }

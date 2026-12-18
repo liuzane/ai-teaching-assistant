@@ -110,7 +110,7 @@ public class DifyChatServiceImpl implements DifyChatService {
           resp.setError(nullableText(root, "error"));
           JsonNode elapsed = root.path("elapsed_time");
           resp.setElapsedTime(elapsed.isNull() || elapsed.isMissingNode() ? null : elapsed.asDouble());
-          resp.setCreatedAt(root.path("created_at").asLong());
+          resp.setCreatedAt(root.path("created_at").asText());
           JsonNode finished = root.path("finished_at");
           resp.setFinishedAt(finished.isNull() || finished.isMissingNode() ? null : finished.asLong());
           return resp;
@@ -243,15 +243,11 @@ public class DifyChatServiceImpl implements DifyChatService {
           String nodeType = data.path("node_type").asText();
           String nodeTitle = data.path("title").asText();
 
-          // 意图识别阶段提示“正在检索资料”，知识库检索节点提示“正在检索知识库”
+          // 知识库检索节点提示“正在检索知识库”，仅内容生成节点通知前端开始生成
           if (nodeType.equals("knowledge-retrieval")) {
             return Flux.just(toJson("RETRIEVING_KNOWLEDGE_BASE", obj));
-          } else if (nodeType.equals("llm")) {
-            if (nodeTitle.contains("意图识别")) {
-              return Flux.just(toJson("RETRIEVING_MATERIALS", obj));
-            } else {
-              return Flux.just(toJson("GENERATING_CONTENT_STARTED", obj));
-            }
+          } else if (nodeType.equals("llm") && nodeTitle.endsWith("内容生成")) {
+            return Flux.just(toJson("GENERATING_CONTENT_STARTED", obj));
           }
           return Flux.empty();
         }
@@ -259,21 +255,17 @@ public class DifyChatServiceImpl implements DifyChatService {
         // 节点完成事件
         case "node_finished": {
           ObjectNode obj = objectMapper.createObjectNode();
-          obj.put("createdAt", node.path("created_at").asLong());
+          obj.put("createdAt", node.path("created_at").asText());
 
           JsonNode data = node.path("data");
           String nodeType = data.path("node_type").asText();
           String nodeTitle = data.path("title").asText();
 
-          if ("llm".equals(nodeType)) {
-            // 意图识别结束不再是独立阶段，下一节点直接覆盖前端状态
-            if (nodeTitle.contains("意图识别")) {
-              return Flux.empty();
-            }
+          if ("llm".equals(nodeType) && nodeTitle.endsWith("内容生成")) {
             obj.put("text", data.path("outputs").path("text").asText(""));
             return Flux.just(toJson("GENERATING_CONTENT_FINISHED", obj));
           }
-          // 其他节点类型（start/end/if-else/代码节点等）不往下传
+          // 其他节点不往下传
           return Flux.empty();
         }
 

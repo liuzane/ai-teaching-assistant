@@ -163,7 +163,6 @@ npm run dev
 | 事件类型 | 含义 |
 | --- | --- |
 | `WORKFLOW_STARTED` | 工作流开始，携带 `conversationId`、`messageId` |
-| `RETRIEVING_MATERIALS` | 检索资料中（意图识别阶段） |
 | `RETRIEVING_KNOWLEDGE_BASE` | 检索知识库中（仅知识库检索节点开始时触发，无结束事件） |
 | `GENERATING_CONTENT_STARTED` | 大模型节点开始 |
 | `GENERATING_CONTENT_FINISHED` | 大模型节点完成，携带该节点的完整 `text` |
