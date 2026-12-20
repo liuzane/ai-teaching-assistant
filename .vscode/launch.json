@@ -2,20 +2,10 @@
   "configurations": [
     {
       "type": "java",
-      "name": "Spring Boot-AiTeachingAssistantApplication<aiteachingassistant>",
+      "name": "Spring Boot-AITeachingAssistantApplication<aiteachingassistant>",
       "request": "launch",
       "cwd": "${workspaceFolder}",
-      "mainClass": "com.liuzane.aiteachingassistant.AiTeachingAssistantApplication",
-      "projectName": "aiteachingassistant",
-      "args": "",
-      "envFile": "${workspaceFolder}/.env"
-    },
-    {
-      "type": "java",
-      "name": "Spring Boot-AiTeachingAssistantApplication<aiteachingassistant>",
-      "request": "launch",
-      "cwd": "${workspaceFolder}",
-      "mainClass": "com.liuzane.aiteachingassistant.AiTeachingAssistantApplication",
+      "mainClass": "com.liuzane.aiteachingassistant.AITeachingAssistantApplication",
       "projectName": "aiteachingassistant",
       "args": "",
       "envFile": "${workspaceFolder}/.env"
