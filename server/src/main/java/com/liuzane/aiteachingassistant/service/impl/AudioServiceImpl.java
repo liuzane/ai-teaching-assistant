@@ -1,33 +1,23 @@
 package com.liuzane.aiteachingassistant.service.impl;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Function;
 
 import com.liuzane.aiteachingassistant.model.dto.response.TextToAudioResponse;
 import com.liuzane.aiteachingassistant.service.AudioService;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ByteArrayResource;
-import org.springframework.core.io.Resource;
 import org.springframework.core.io.buffer.DataBuffer;
 import org.springframework.core.io.buffer.DataBufferUtils;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
-import org.springframework.web.reactive.function.BodyInserters;
-import org.springframework.web.reactive.function.client.ClientResponse;
 import org.springframework.web.reactive.function.client.WebClient;
 
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.publisher.Mono;
-import tools.jackson.databind.ObjectMapper;
 
 /**
- * 音频服务实现：直接对接 kokoro-fastapi（TTS）与 funasr-api（ASR），不再经过 Dify。
+ * 音频服务实现：直接对接 kokoro-fastapi（TTS），不再经过 Dify。
  */
 @Slf4j
 @Service
@@ -48,17 +38,9 @@ public class AudioServiceImpl implements AudioService {
   @Value("${audio.tts.response-format:mp3}")
   private String ttsResponseFormat;
 
-  @Value("${audio.asr.base-url}")
-  private String asrBaseUrl;
-
-  @Value("${audio.asr.model:sensevoice}")
-  private String asrModel;
-
   private final WebClient webClient = WebClient.builder()
       .codecs(configurer -> configurer.defaultCodecs().maxInMemorySize(MAX_IN_MEMORY_SIZE))
       .build();
-
-  private final ObjectMapper objectMapper = new ObjectMapper();
 
   @Override
   public Mono<TextToAudioResponse> textToSpeech(String text, String voice, String userId) {
@@ -108,95 +90,4 @@ public class AudioServiceImpl implements AudioService {
         });
   }
 
-  @Override
-  public Mono<String> automaticSpeechRecognition(MultipartFile file, String userId) {
-    if (file == null || file.isEmpty()) {
-      return Mono.error(new RuntimeException("请上传音频文件"));
-    }
-
-    byte[] content;
-    try {
-      content = file.getBytes();
-    } catch (IOException e) {
-      return Mono.error(new RuntimeException("读取上传音频失败: " + e.getMessage(), e));
-    }
-
-    MultipartBodyBuilder builder = new MultipartBodyBuilder();
-    builder.part("file", toResource(content, file.getOriginalFilename()))
-        .contentType(resolveContentType(file.getContentType()));
-    builder.part("model", asrModel);
-    // 显式声明返回 JSON，便于从响应中取 text 字段
-    builder.part("response_format", "json");
-
-    return webClient.post()
-        .uri(asrBaseUrl + "/audio/transcriptions")
-        .contentType(MediaType.MULTIPART_FORM_DATA)
-        .body(BodyInserters.fromMultipartData(builder.build()))
-        .exchangeToMono(response -> handleResponse(response,
-            respBody -> objectMapper.readTree(respBody).path("text").asString(), "语音转文字"));
-  }
-
-  /**
-   * 将上传的字节包装为带文件名的 Resource，供 multipart 请求使用
-   *
-   * @param content  音频内容
-   * @param filename 原始文件名
-   * @return 带文件名的 Resource
-   */
-  private Resource toResource(byte[] content, String filename) {
-    String name = filename == null || filename.isBlank() ? "audio" : filename;
-    return new ByteArrayResource(content) {
-      @Override
-      public String getFilename() {
-        return name;
-      }
-    };
-  }
-
-  /**
-   * 解析上传文件的 MIME 类型，缺失或非法时回退为 application/octet-stream
-   *
-   * @param contentType 上传文件声明的类型
-   * @return 合法的 MediaType
-   */
-  private MediaType resolveContentType(String contentType) {
-    if (contentType == null || contentType.isBlank()) {
-      return MediaType.APPLICATION_OCTET_STREAM;
-    }
-    try {
-      return MediaType.parseMediaType(contentType);
-    } catch (Exception e) {
-      return MediaType.APPLICATION_OCTET_STREAM;
-    }
-  }
-
-  /**
-   * 统一处理 WebClient 响应：非 2xx 抛出带响应片段的异常；2xx 时调用解析函数。
-   *
-   * @param response  WebClient 响应
-   * @param parser    JSON 解析函数
-   * @param operation 操作描述（用于日志）
-   * @return 解析结果
-   */
-  private <T> Mono<T> handleResponse(ClientResponse response, Function<String, T> parser, String operation) {
-    HttpStatusCode status = response.statusCode();
-    return response.bodyToMono(String.class)
-        .flatMap(body -> {
-          if (!status.is2xxSuccessful()) {
-            String snippet = body.length() > 200 ? body.substring(0, 200) + "..." : body;
-            String msg = String.format("%s 失败: HTTP %d, 响应片段=%s", operation, status.value(), snippet);
-            log.error(msg);
-            return Mono.error(new RuntimeException(msg));
-          }
-          try {
-            return Mono.just(parser.apply(body));
-          } catch (Exception e) {
-            String snippet = body.length() > 200 ? body.substring(0, 200) + "..." : body;
-            String msg = String.format("%s 响应解析失败: %s, HTTP %d, 响应片段=%s", operation, e.getMessage(),
-                status.value(), snippet);
-            log.error(msg, e);
-            return Mono.error(new RuntimeException(msg, e));
-          }
-        });
-  }
 }

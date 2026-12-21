@@ -27,6 +27,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
   @Autowired
   private ObjectMapper objectMapper;
 
+  private static final String ASR_WEBSOCKET_PATH = "/audio/asr/ws";
+
   private static final List<String> WHITE_LIST = List.of(
     "/auth/login",
     "/auth/refresh"
@@ -40,15 +42,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
   @Override
   protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-    final String authHeader = request.getHeader("Authorization");
+    String accessToken = resolveAccessToken(request);
 
-    if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+    if (accessToken == null) {
       writeError(response, ResultCodeEnum.UN_AUTH);
       return;
     }
 
-    String accessToken = authHeader.substring(7);
-    
     if (!jwtUtil.validateToken(accessToken)) {
       writeError(response, ResultCodeEnum.UN_AUTH);
       return;
@@ -64,6 +64,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
       SecurityContextHolder.getContext().setAuthentication(authentication);
     }
     chain.doFilter(request, response);
+  }
+
+  /**
+   * 普通请求从 Authorization 请求头取 Token；浏览器 WebSocket 无法自定义该请求头，
+   * 因此仅实时 ASR 握手允许使用 token 查询参数。
+   */
+  private String resolveAccessToken(HttpServletRequest request) {
+    String authHeader = request.getHeader("Authorization");
+    if (authHeader != null && authHeader.startsWith("Bearer ")) {
+      return authHeader.substring(7);
+    }
+    if (ASR_WEBSOCKET_PATH.equals(request.getServletPath())) {
+      String token = request.getParameter("token");
+      return token == null || token.isBlank() ? null : token;
+    }
+    return null;
   }
 
   private void writeError(HttpServletResponse response, ResultCodeEnum codeEnum) throws IOException {

@@ -61,6 +61,12 @@
       <artifactId>spring-boot-starter-webflux</artifactId>
     </dependency>
 
+    <!-- WebSocket（实时语音识别代理） -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-websocket</artifactId>
+    </dependency>
+
     <!-- Spring Data Redis（默认 Lettuce 客户端） -->
     <dependency>
       <groupId>org.springframework.boot</groupId>

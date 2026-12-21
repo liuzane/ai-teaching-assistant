@@ -1,3 +1,5 @@
+import { ACCESS_TOKEN_KEY } from '@/consts/request'
+import { getStorage } from '@/utils/local-storage'
 import { request } from '@/utils/request'
 
 /** 文字转语音的流式回调 */
@@ -71,14 +73,166 @@ export function textToSpeech(
   }
 }
 
+/** 实时语音识别回调，onText 每次返回当前完整识别文本而非新增片段 */
+export interface StreamingSpeechRecognitionCallbacks {
+  onText: (text: string) => void
+  onDone: (text: string) => void
+  onError: (error: Error) => void
+}
+
+/** 一个实时语音识别连接 */
+export interface StreamingSpeechRecognitionSession {
+  /** 发送 16kHz 单声道 16 位 PCM 数据 */
+  sendAudio: (samples: Int16Array<ArrayBuffer>) => void
+  /** 停止采集并通知服务端收尾，尾包结果仍会通过 onText 返回 */
+  finish: () => void
+  /** 主动取消，不再触发任何回调 */
+  cancel: () => void
+}
+
 /**
- * 语音转文字（对应后端 POST /audio/asr，multipart/form-data 上传音频文件）。
- * 暂时仅声明接口，尚未接入调用方。
- * @param file 待识别的音频文件
- * @returns 识别出的文本
+ * 建立 FunASR 2pass 实时语音识别连接（对应后端 WebSocket /audio/asr/ws）。
+ * 浏览器 WebSocket 无法自定义 Authorization 请求头，因此通过 token 查询参数鉴权。
+ * 在线结果增量拼接；句尾 2pass-offline 结果用于替换为离线纠错文本。
  */
-export async function automaticSpeechRecognition(file: File): Promise<string> {
-  void file
-  // TODO: 接入 POST /audio/asr
-  throw new Error('语音转文字接口暂未接入')
+export async function createStreamingSpeechRecognition(
+  callbacks: StreamingSpeechRecognitionCallbacks,
+): Promise<StreamingSpeechRecognitionSession> {
+  const accessToken = getStorage(ACCESS_TOKEN_KEY)
+  if (typeof accessToken !== 'string' || !accessToken) {
+    throw new Error('登录状态已失效，请重新登录')
+  }
+
+  const url = new URL(import.meta.env.VITE_API_BASE_URL ?? '/api', window.location.href)
+  url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
+  url.pathname = `${url.pathname.replace(/\/$/, '')}/audio/asr/ws`
+  url.searchParams.set('token', accessToken)
+
+  return new Promise((resolve, reject) => {
+    const socket = new WebSocket(url)
+    let opened = false
+    let ending = false
+    let completed = false
+    let recognizedText = ''
+    let correctedText = ''
+    let finishTimer: number | undefined
+
+    const clearFinishTimer = () => {
+      if (finishTimer !== undefined) window.clearTimeout(finishTimer)
+    }
+    const closeSocket = () => {
+      if (socket.readyState === WebSocket.OPEN || socket.readyState === WebSocket.CONNECTING) {
+        socket.close()
+      }
+    }
+    const complete = () => {
+      if (completed) return
+      completed = true
+      clearFinishTimer()
+      closeSocket()
+      callbacks.onDone(recognizedText)
+    }
+    const fail = (error: Error) => {
+      if (completed) return
+      completed = true
+      clearFinishTimer()
+      closeSocket()
+      if (opened) callbacks.onError(error)
+      else reject(error)
+    }
+
+    socket.onopen = () => {
+      try {
+        socket.send(JSON.stringify({
+          mode: '2pass',
+          chunk_size: [5, 10, 5],
+          chunk_interval: 10,
+          wav_name: 'microphone',
+          wav_format: 'pcm',
+          audio_fs: 16000,
+          is_speaking: true,
+          itn: true,
+        }))
+        opened = true
+        resolve({
+          sendAudio: (samples) => {
+            if (!samples.length || completed || ending) return
+            if (socket.readyState !== WebSocket.OPEN) {
+              throw new Error('语音识别连接已断开')
+            }
+            socket.send(samples)
+          },
+          finish: () => {
+            if (completed || ending) return
+            ending = true
+            if (socket.readyState !== WebSocket.OPEN) {
+              fail(new Error('语音识别连接已断开'))
+              return
+            }
+            try {
+              socket.send(JSON.stringify({ is_speaking: false }))
+              // 旧版 FunASR 没有 is_end 应答，超时后保留已经收到的识别结果并关闭连接。
+              finishTimer = window.setTimeout(complete, 5000)
+            } catch {
+              fail(new Error('结束语音识别失败'))
+            }
+          },
+          cancel: () => {
+            if (completed) return
+            completed = true
+            clearFinishTimer()
+            closeSocket()
+          },
+        })
+      } catch {
+        fail(new Error('语音识别初始化失败'))
+      }
+    }
+
+    socket.onmessage = (event) => {
+      if (typeof event.data !== 'string' || completed) return
+      try {
+        const result = JSON.parse(event.data) as {
+          mode?: unknown
+          text?: unknown
+          is_final?: unknown
+          is_end?: unknown
+          error?: unknown
+        }
+        if (typeof result.error === 'string' && result.error) {
+          throw new Error(result.error)
+        }
+        if (result.is_end === true) {
+          if (result.is_final === false) throw new Error('语音识别收尾失败')
+          complete()
+          return
+        }
+
+        const text = typeof result.text === 'string' ? result.text : ''
+        if (result.mode === '2pass-offline' || result.mode === 'offline') {
+          correctedText += text
+          recognizedText = correctedText
+        } else {
+          recognizedText += text
+        }
+        if (text) callbacks.onText(recognizedText)
+
+        if (
+          ending
+          && result.is_final === true
+          && (result.mode === '2pass-offline' || result.mode === 'offline')
+        ) {
+          complete()
+        }
+      } catch (error) {
+        fail(error instanceof Error ? error : new Error('语音识别响应解析失败'))
+      }
+    }
+    socket.onerror = () => fail(new Error('语音识别连接失败'))
+    socket.onclose = (event) => {
+      if (completed) return
+      if (ending && opened) complete()
+      else fail(new Error(event.reason || `语音识别连接已关闭（${event.code}）`))
+    }
+  })
 }

@@ -22,7 +22,7 @@ import lombok.RequiredArgsConstructor;
 
 @Service
 @RequiredArgsConstructor
-public class AuthServiceServiceImpl implements AuthService {
+public class AuthServiceImpl implements AuthService {
   @Autowired
   private final UserMapper userMapper;
 

@@ -42,6 +42,7 @@ export default defineConfig(({ mode }: ConfigEnv) => {
         [env.VITE_API_PREFIX]: {
           target: env.VITE_SERVER_ORIGIN,
           changeOrigin: true,
+          ws: true,
           secure: false,
           rewrite: (path) => path.replace(new RegExp('^' + env.VITE_API_PREFIX), ''),
         },

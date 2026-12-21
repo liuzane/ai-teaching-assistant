@@ -5,8 +5,6 @@ import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.concurrent.TimeoutException;
 
-import com.liuzane.aiteachingassistant.common.Result;
-import com.liuzane.aiteachingassistant.enums.ResultCodeEnum;
 import com.liuzane.aiteachingassistant.model.dto.request.TextToAudioRequest;
 import com.liuzane.aiteachingassistant.service.AudioService;
 import com.liuzane.aiteachingassistant.utils.ToolsUtil;
@@ -14,24 +12,20 @@ import com.liuzane.aiteachingassistant.utils.ToolsUtil;
 import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.springframework.http.MediaType;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.context.request.async.DeferredResult;
-import org.springframework.web.multipart.MultipartFile;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import reactor.core.Disposable;
-import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 /**
- * 音频服务：直接对接 kokoro-fastapi（文字转语音）与 funasr-api（语音转文字）。
+ * 音频服务：直接对接 kokoro-fastapi（文字转语音）。
  */
 @Slf4j
 @RestController
@@ -127,15 +121,4 @@ public class AudioController {
     return false;
   }
 
-  /**
-   * 语音转文字（对应 funasr-api POST /v1/audio/transcriptions）
-   */
-  @PostMapping(value = "/asr", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-  public Mono<Result<String>> automaticSpeechRecognition(
-    @AuthenticationPrincipal String userInfoStr,
-    @RequestParam("file") MultipartFile file) {
-    return audioService.automaticSpeechRecognition(file, ToolsUtil.extractUserId(userInfoStr))
-        .map(Result::<String>success)
-        .onErrorResume(e -> Mono.just(Result.fail(ResultCodeEnum.FAILURE.getCode(), e.getMessage())));
-  }
 }
